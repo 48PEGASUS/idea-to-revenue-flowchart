@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48PEGASUS | From Idea to Revenue — The Dashboard &amp; Web App Product Lifecycle</title>
+<meta name="description" content="Interactive planning flowchart: the full lifecycle of creating and selling a dashboard or web application, from idea to revenue.">
+<style>
+:root{
+  --o:#E45415; --o-hi:#F4885A; --o-soft:rgba(228,84,21,.16);
+  --c:#23282B; --c0:#1B1F21; --c1:#272C2F; --c2:#2E3438; --c3:#394045; --c4:#4A5258;
+  --i:#F5EFE0; --i2:rgba(245,239,224,.80); --i3:rgba(245,239,224,.62); --ln:rgba(245,239,224,.12);
+  --fh:'Bahnschrift Condensed','Bahnschrift SemiBold Condensed','Bahnschrift','Oswald','Roboto Condensed','Arial Narrow','Liberation Sans Narrow','Nimbus Sans Narrow','Helvetica Neue',Arial,sans-serif;
+  --fb:'Segoe UI',system-ui,-apple-system,'Roboto','Helvetica Neue',Arial,sans-serif;
+  --r:16px; --ease:cubic-bezier(.2,.7,.2,1);
+  --shadow-card:0 16px 30px -12px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07),inset 0 -3px 8px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.55 var(--fb);color:var(--i);background:radial-gradient(1100px 520px at 8% -12%,#30373b 0%,rgba(48,55,59,0) 62%),linear-gradient(180deg,#252a2d 0%,#1d2123 100%);display:flex;flex-direction:column;height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--fh);font-stretch:condensed;font-weight:700;letter-spacing:.01em;margin:0}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+
+/* ---------- Masthead ---------- */
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 26px 10px}
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.mark{width:8px;align-self:stretch;min-height:46px;border-radius:4px;background:linear-gradient(180deg,var(--o),#b9410f);box-shadow:0 0 0 1px rgba(0,0,0,.2),0 6px 14px rgba(228,84,21,.25)}
+.masthead h1{font-size:34px;line-height:1.02;text-transform:uppercase;letter-spacing:.02em}
+.masthead h1 .bn{color:var(--o)}
+.masthead h1 .sep{color:var(--i3);font-weight:400;margin:0 .18em}
+.masthead .sub{margin:4px 0 0;color:var(--i2);font-size:16px;letter-spacing:.02em}
+.head-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.btn{appearance:none;border:1px solid rgba(245,239,224,.16);background:linear-gradient(180deg,#363d41,#2c3236);color:var(--i);border-radius:11px;padding:9px 14px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 6px 14px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .15s,background .15s,transform .15s;line-height:1.2;white-space:nowrap}
+.btn:hover{border-color:rgba(228,84,21,.6)}
+.btn:active{transform:translateY(1px)}
+.btn[aria-pressed="true"],.btn.on{background:linear-gradient(180deg,#e9621f,#cf4a10);border-color:#f07a43;color:#fff;box-shadow:0 8px 16px -8px rgba(228,84,21,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+.seg{display:inline-flex;border:1px solid rgba(245,239,224,.16);border-radius:12px;padding:3px;background:#1f2326;box-shadow:inset 0 2px 6px rgba(0,0,0,.45)}
+.seg .btn{border:0;box-shadow:none;background:transparent;border-radius:9px;padding:7px 13px}
+.seg .btn[aria-pressed="true"]{background:linear-gradient(180deg,#3d4448,#323a3e);color:var(--i);box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);border:0}
+.seg .btn[aria-pressed="true"]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--o);margin-right:7px;vertical-align:1px}
+
+/* ---------- Toolbar ---------- */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 26px 14px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters .lbl{font:700 14px/1 var(--fh);text-transform:uppercase;letter-spacing:.08em;color:var(--i3);margin-right:4px}
+.chip-f{border-radius:999px;padding:8px 14px}
+.chip-f .n{color:var(--o);font-family:var(--fh);font-weight:700;margin-right:6px}
+.chip-f[aria-pressed="true"] .n{color:#fff}
+.zoom{display:flex;gap:6px;align-items:center}
+.zoom .btn{min-width:42px;text-align:center}
+#zoomPct{min-width:66px;font-variant-numeric:tabular-nums}
+
+/* ---------- Canvas ---------- */
+main{flex:1;min-height:0;position:relative}
+#canvasView{position:absolute;inset:0 16px 16px}
+#viewport{position:absolute;inset:0;overflow:hidden;border-radius:20px;border:1px solid var(--ln);background:radial-gradient(circle at 1px 1px,rgba(245,239,224,.05) 1px,transparent 0) 0 0/28px 28px,linear-gradient(180deg,#202427,#1a1d1f);box-shadow:inset 0 2px 22px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.3);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#viewport.panning{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;display:grid;grid-template-columns:repeat(7,280px);column-gap:70px;padding:30px 140px 36px 100px;will-change:transform}
+#world.anim{transition:transform .45s var(--ease)}
+.band{position:relative;z-index:0;margin:0 -26px;border-radius:24px;background:linear-gradient(180deg,rgba(245,239,224,.045),rgba(245,239,224,.012));border:1px solid rgba(245,239,224,.075);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 24px 44px -18px rgba(0,0,0,.45);transition:opacity .25s}
+.band-label{position:absolute;top:16px;left:22px;display:flex;align-items:baseline;gap:10px;font:700 24px/1 var(--fh);font-stretch:condensed;text-transform:uppercase;letter-spacing:.05em;color:var(--i)}
+.band-label .n{color:var(--o)}
+.band-label .d{font:500 15px/1 var(--fb);letter-spacing:0;text-transform:none;color:var(--i3)}
+.lane{grid-column:1/-1;pointer-events:none;visibility:hidden}
+#edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:1}
+#labels{position:absolute;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none}
+.e{fill:none;stroke-width:2.5;stroke-linejoin:round;transition:opacity .25s,stroke-width .2s}
+.e.flow{stroke:rgba(245,239,224,.62)}
+.e.yes{stroke:var(--o);stroke-width:3}
+.e.no{stroke:rgba(245,239,224,.72);stroke-dasharray:9 7}
+.e.feedback{stroke:var(--o-hi);stroke-dasharray:1 8;stroke-linecap:round;stroke-width:3.5}
+.e.branch,.e.merge{stroke:rgba(245,239,224,.48);stroke-width:2}
+.e.hl{stroke-width:4.5;opacity:1}
+.e.dim{opacity:.13}
+.mk-flow{fill:rgba(245,239,224,.75)} .mk-yes{fill:var(--o)} .mk-no{fill:rgba(245,239,224,.8)} .mk-feedback{fill:var(--o-hi)} .mk-branch{fill:rgba(245,239,224,.6)}
+.el{position:absolute;transform:translate(-50%,-50%);font:700 14px/1 var(--fh);font-stretch:condensed;text-transform:uppercase;letter-spacing:.05em;padding:6px 10px 6px;border-radius:999px;background:#1d2123;border:1px solid rgba(245,239,224,.3);color:var(--i);white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.35);transition:opacity .25s}
+.el.yes{border-color:var(--o);color:#FFB08A}
+.el.no{border-style:dashed;border-color:rgba(245,239,224,.5)}
+.el.feedback{border-style:dotted;border-color:var(--o-hi);color:#FFB08A}
+.el.dim{opacity:.15}
+
+/* ---------- Nodes ---------- */
+.node{position:relative;z-index:2;align-self:center;justify-self:stretch;appearance:none;margin:0;cursor:pointer;text-align:left;transition:opacity .25s,transform .18s var(--ease),border-color .18s,box-shadow .18s}
+.node.dim{opacity:.26}
+.node:focus-visible{outline:3px solid var(--o);outline-offset:5px}
+.stage,.hub,.terminal{border-radius:var(--r);border:1px solid rgba(245,239,224,.11);background:linear-gradient(180deg,#33393c 0%,#2a2f32 100%);box-shadow:var(--shadow-card);padding:16px 18px 14px;color:var(--i)}
+.stage::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--o)}
+.node:not(.gate):hover{transform:translateY(-2px);border-color:rgba(228,84,21,.55)}
+.node.selected:not(.gate){border-color:var(--o);box-shadow:var(--shadow-card),0 0 0 2px rgba(228,84,21,.55)}
+.k{display:block;font:700 14px/1 var(--fh);font-stretch:condensed;text-transform:uppercase;letter-spacing:.1em;color:var(--o-hi);margin-bottom:8px}
+.ttl{display:block;font:700 26px/1.06 var(--fh);font-stretch:condensed;text-transform:uppercase;letter-spacing:.01em}
+.pur{display:block;margin-top:8px;font-size:15px;line-height:1.45;color:var(--i2)}
+.more{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--ln);font-size:15px;line-height:1.45;color:var(--i2)}
+.more b{display:block;font:700 13px/1.2 var(--fh);text-transform:uppercase;letter-spacing:.08em;color:var(--i3);margin:6px 0 3px}
+.more ul{margin:0;padding-left:18px}
+#world.detailed .more{display:block}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:14px;color:var(--i3)}
+.prog{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.bar{width:54px;height:6px;border-radius:6px;background:rgba(0,0,0,.4);box-shadow:inset 0 1px 2px rgba(0,0,0,.5);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9460f,var(--o));border-radius:6px;transition:width .3s}
+.more-link{font-weight:600;color:var(--i2)}
+/* gate */
+.gate{justify-self:center;width:256px;height:184px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--i)}
+.gate svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 16px rgba(0,0,0,.5)) drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.gate polygon.f{fill:url(#gateFill);stroke:var(--o);stroke-width:2}
+.gate polygon.in{fill:none;stroke:rgba(255,255,255,.07);stroke-width:1}
+.gate .gt{position:relative;padding:0 52px;display:block}
+.gate .k{margin-bottom:5px;font-size:13px}
+.gate .q{display:block;font:700 18.5px/1.1 var(--fh);font-stretch:condensed;text-transform:uppercase;letter-spacing:.01em}
+.gate:hover polygon.f{stroke-width:3}
+.gate:focus-visible{outline:none}
+.gate:focus-visible polygon.f,.gate.selected polygon.f{stroke:#fff;stroke-width:3.5}
+.gate:focus-visible svg{filter:drop-shadow(0 0 0 #000) drop-shadow(0 0 7px rgba(228,84,21,.95))}
+/* branch: light panel */
+.branchc{border-radius:14px;padding:14px 16px 13px;border:1px solid rgba(0,0,0,.08);background:linear-gradient(180deg,#FAF6EC 0%,#EEE6D3 100%);color:var(--c);box-shadow:0 14px 26px -12px rgba(0,0,0,.7),inset 0 1px 0 #fff,inset 0 -3px 6px rgba(35,40,43,.08)}
+.branchc .k{color:#B3400E}
+.branchc .ttl{font-size:23px;color:var(--c)}
+.branchc .pur{color:#4a4f52}
+.branchc .more{color:#3c4144;border-top-color:rgba(35,40,43,.15)}
+.branchc .more b{color:#6b6f71}
+.node.branchc:hover{border-color:var(--o)}
+/* terminals & hub */
+.terminal{border-radius:26px;text-align:center;padding:16px 20px}
+.terminal.start{background:linear-gradient(180deg,#3a3329 0%,#2e2a25 100%);border-color:rgba(228,84,21,.7)}
+.terminal.stop{border-style:dashed;border-color:rgba(245,239,224,.4);background:linear-gradient(180deg,#2c3134,#25292c)}
+.terminal .ico{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--i3);margin-right:8px;vertical-align:1px}
+.terminal.start .ico{border-radius:50%;background:var(--o)}
+.hub{border:2px dotted var(--o-hi);background:linear-gradient(180deg,#363230,#2b2b2b)}
+.hub .k{color:var(--o-hi)}
+
+/* ---------- Legend & hint ---------- */
+.legend{position:absolute;left:14px;bottom:14px;z-index:5;width:256px;max-height:calc(100% - 28px);overflow:auto;border-radius:16px;background:linear-gradient(180deg,rgba(46,52,56,.96),rgba(35,40,43,.96));border:1px solid rgba(245,239,224,.14);box-shadow:0 18px 36px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);padding:12px 14px 12px;font-size:15px}
+.legend h2{font-size:18px;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center}
+.legend[data-collapsed="true"] .lg-body{display:none}
+.lg-body{margin-top:8px}
+.lg-row{display:flex;align-items:center;gap:10px;padding:2px 0;color:var(--i2);font-size:14.5px;line-height:1.3}
+.lg-help{margin:6px 0 0;color:var(--i3);font-size:14px;line-height:1.5}
+.lg-help kbd{font:600 12.5px/1 var(--fb);padding:2px 5px;border-radius:5px;border:1px solid rgba(245,239,224,.25);background:#2a2f32;color:var(--i2)}
+.lg-row svg{flex:0 0 44px}
+.lg-sep{height:1px;background:var(--ln);margin:7px 0}
+.icon-btn{appearance:none;background:transparent;border:1px solid rgba(245,239,224,.18);border-radius:8px;color:var(--i2);padding:3px 9px;font-size:14px;cursor:pointer}
+.icon-btn:hover{border-color:var(--o)}
+.hint{position:absolute;right:16px;bottom:16px;z-index:5;margin:0;max-width:540px;padding:9px 13px;border-radius:12px;background:rgba(27,31,33,.88);border:1px solid var(--ln);color:var(--i3);font-size:14px;line-height:1.45;text-align:right;pointer-events:none}
+.hint kbd{font:600 13px/1 var(--fb);padding:2px 5px;border-radius:5px;border:1px solid rgba(245,239,224,.25);background:#2a2f32;color:var(--i2)}
+
+/* ---------- Detail panel ---------- */
+#panel{position:fixed;top:0;right:0;bottom:0;z-index:30;width:min(520px,100vw);display:flex;flex-direction:column;background:linear-gradient(180deg,#2d3336 0%,#23282B 100%);border-left:1px solid rgba(245,239,224,.14);box-shadow:-24px 0 48px -12px rgba(0,0,0,.6);transform:translateX(104%);visibility:hidden;transition:transform .32s var(--ease),visibility 0s linear .32s}
+#panel.open{transform:none;visibility:visible;transition:transform .32s var(--ease),visibility 0s}
+.p-head{padding:22px 24px 16px;border-bottom:1px solid var(--ln);background:linear-gradient(180deg,rgba(228,84,21,.10),rgba(228,84,21,0));position:relative}
+.p-head .k{font-size:14px}
+.p-head h2{font-size:31px;line-height:1.05;text-transform:uppercase;padding-right:48px}
+.p-head h2:focus{outline:none}
+.p-head .lead{margin:10px 0 0;color:var(--i2);font-size:16px}
+.p-close{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:12px;font-size:22px;line-height:1;padding:0}
+.p-body{overflow:auto;padding:8px 24px 40px;flex:1;overscroll-behavior:contain}
+.sec{margin-top:20px}
+.sec h3{font-size:17px;text-transform:uppercase;letter-spacing:.09em;color:var(--o-hi);margin-bottom:7px}
+.sec p{margin:0 0 8px;color:var(--i2);font-size:16px}
+.sec ul{margin:0;padding-left:20px;color:var(--i2);font-size:16px}
+.sec li{margin:4px 0}
+.owner{border-radius:14px;padding:12px 14px;background:#1f2326;border:1px solid var(--ln);box-shadow:inset 0 2px 6px rgba(0,0,0,.4)}
+.owner strong{display:block;font-size:16px;color:var(--i)}
+.owner small{display:block;margin-top:4px;font-size:14px;color:var(--i3)}
+.light{border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,#FAF6EC,#EFE8D7);color:var(--c);box-shadow:inset 0 1px 0 #fff,0 12px 22px -12px rgba(0,0,0,.6)}
+.light h3{color:#B3400E}
+.light .cl-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.light .cl-top span{font-size:14px;color:#565b5e;font-variant-numeric:tabular-nums}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{margin:0}
+.cl label{display:flex;gap:11px;align-items:flex-start;padding:8px 6px;border-radius:9px;cursor:pointer;font-size:16px;color:#2b3033;line-height:1.4}
+.cl label:hover{background:rgba(35,40,43,.06)}
+.cl input{width:20px;height:20px;margin:1px 0 0;flex:0 0 20px;accent-color:var(--o)}
+.cl input:checked + span{text-decoration:line-through;text-decoration-color:rgba(35,40,43,.4);color:#5d6265}
+.linkbtn{appearance:none;border:0;background:none;color:#B3400E;font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;padding:4px}
+.paths{display:grid;gap:10px}
+.path{display:block;width:100%;text-align:left;border-radius:14px;padding:12px 14px;background:linear-gradient(180deg,#353b3f,#2c3236);border:1px solid rgba(245,239,224,.14);cursor:pointer;box-shadow:0 8px 16px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .15s}
+.path:hover{border-color:var(--o)}
+.path .pk{display:block;font:700 14px/1.1 var(--fh);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.path.yes .pk{color:#FFB08A} .path.no .pk{color:var(--i)} .path.feedback .pk{color:#FFB08A}
+.path.no{border-style:dashed}
+.path .pt{display:block;font-size:16px;color:var(--i)}
+.path .pd{display:block;font-size:15px;color:var(--i3);margin-top:3px}
+.cmp{display:grid;gap:10px}
+.cmp-row{border-radius:12px;padding:10px 12px;background:#1f2326;border:1px solid var(--ln)}
+.cmp-row h4{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--o-hi);margin-bottom:4px}
+.cmp-row dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:15px}
+.cmp-row dt{font-weight:700;color:var(--i)}
+.cmp-row dd{margin:0;color:var(--i2)}
+.note{border-left:4px solid var(--o);padding:10px 12px;background:var(--o-soft);border-radius:0 10px 10px 0;color:var(--i);font-size:15.5px}
+
+/* ---------- List (vertical) view ---------- */
+#listView{display:none;position:absolute;inset:0;overflow:auto;padding:4px 16px 40px}
+body.list-mode #canvasView{display:none}
+body.list-mode #listView{display:block}
+.lv-inner{max-width:760px;margin:0 auto}
+.lv-intro{color:var(--i2);margin:4px 2px 14px;font-size:16px}
+.lv-phase{margin:0 0 18px;padding:18px 16px 8px;border-radius:22px;background:linear-gradient(180deg,rgba(245,239,224,.05),rgba(245,239,224,.015));border:1px solid rgba(245,239,224,.08);transition:opacity .25s}
+.lv-phase.dim{opacity:.35}
+.lv-phase > h2{font-size:24px;text-transform:uppercase;letter-spacing:.05em;display:flex;gap:10px;align-items:baseline;margin:0 4px 14px}
+.lv-phase > h2 .n{color:var(--o)}
+.lv-phase > h2 .d{font:500 15px/1.3 var(--fb);letter-spacing:0;text-transform:none;color:var(--i3)}
+.lv-list{list-style:none;margin:0;padding:0}
+.lv-item{position:relative;padding-bottom:30px}
+.lv-item::after{content:"";position:absolute;left:30px;bottom:5px;height:20px;width:2px;background:rgba(245,239,224,.45)}
+.lv-item::before{content:"";position:absolute;left:25px;bottom:1px;border:6px solid transparent;border-top:8px solid rgba(245,239,224,.6);border-bottom:0}
+.lv-item:last-child{padding-bottom:12px}
+.lv-item:last-child::after,.lv-item:last-child::before{display:none}
+.lv-item .node{display:block;width:100%;transform:none!important}
+.lv-item .gate-l{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:16px;padding:14px 16px;border:2px solid var(--o);background:linear-gradient(180deg,#2f3437,#272b2e);box-shadow:var(--shadow-card);cursor:pointer;color:var(--i)}
+.gate-l .dia{flex:0 0 34px;height:34px;transform:rotate(45deg) scale(.78);border:2px solid var(--o);border-radius:4px;background:#1f2326}
+.gate-l .q{font:700 20px/1.15 var(--fh);text-transform:uppercase}
+.gate-l.selected{box-shadow:var(--shadow-card),0 0 0 3px rgba(228,84,21,.5)}
+.routes{display:flex;flex-direction:column;gap:7px;margin:9px 0 0 14px}
+.chip{appearance:none;display:block;text-align:left;width:100%;border-radius:12px;padding:9px 12px;border:1px solid rgba(245,239,224,.2);background:#1f2326;cursor:pointer;font-size:15px;color:var(--i2);line-height:1.35}
+.chip b{font-family:var(--fh);text-transform:uppercase;letter-spacing:.05em;font-size:15px;margin-right:6px}
+.chip.yes{border-color:rgba(228,84,21,.8)} .chip.yes b{color:#FFB08A}
+.chip.no{border-style:dashed}
+.chip.feedback{border-style:dotted;border-color:var(--o-hi)} .chip.feedback b{color:#FFB08A}
+.chip:hover{border-color:var(--o)}
+.lv-branches{display:grid;gap:10px;border-radius:16px;padding:12px;border:1px dashed rgba(245,239,224,.25)}
+.lv-branches > p{margin:0 2px;color:var(--i2);font-size:15px}
+.flash{animation:flash 1.2s var(--ease)}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(228,84,21,.9)}100%{box-shadow:0 0 0 14px rgba(228,84,21,0)}}
+
+.print-doc,.print-head{display:none}
+body.force-canvas #canvasView{display:block!important}
+body.list-mode .zoom{display:none}
+.dim-i{opacity:.4}
+
+/* ---------- Phones ---------- */
+@media (max-width:760px){
+  body{height:auto;min-height:100%;overflow:auto;display:block}
+  .masthead{padding:16px 16px 6px;flex-direction:column;align-items:flex-start;gap:12px}
+  .masthead h1{font-size:28px}
+  .head-actions{justify-content:flex-start}
+  .head-actions .viewtoggle,.head-actions #btnDetail{display:none}
+  .toolbar{padding:6px 16px 12px;position:sticky;top:0;z-index:10;background:linear-gradient(180deg,#24292c 80%,rgba(36,41,44,0))}
+  .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;width:100%;scrollbar-width:none}
+  .filters .lbl{display:none}
+  .chip-f{flex:0 0 auto;min-height:42px}
+  .zoom{display:none}
+  main{position:static}
+  #canvasView{display:none!important}
+  #listView{display:block!important;position:static;overflow:visible;padding:4px 12px 40px}
+  .lv-item .ttl{font-size:22px}
+  #panel{width:100vw;border-left:0}
+  .p-head h2{font-size:27px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;scroll-behavior:auto!important}
+  #world.anim{transition:none!important}
+}
+
+/* ---------- Print ---------- */
+@page{size:letter portrait;margin:.5in}
+@page overview{size:letter landscape;margin:.4in}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff!important;color:#1d2124;display:block}
+  .masthead,.toolbar,#panel,.legend,.hint,#listView,#live{display:none!important}
+  main{position:static}
+  #canvasView{display:block!important;position:static;page:overview;break-after:page}
+  .print-head{display:block;margin-bottom:10px}
+  .print-head h1{font-size:24px;text-transform:uppercase;color:#23282B}
+  .print-head h1 .bn{color:#E45415}
+  .print-head p{margin:2px 0 0;font-size:12px;color:#444}
+  #viewport{position:relative;inset:auto;width:100%;height:var(--ph,600px);border:0;box-shadow:none;background:#fff;border-radius:0;overflow:hidden}
+  #world{transform:none!important;zoom:var(--ps,.4);transition:none!important}
+  .band{background:#F7F3EA;border-color:#d9d1bf;box-shadow:none;opacity:1!important}
+  .band-label{color:#23282B}.band-label .d{color:#555}
+  .node{opacity:1!important;transform:none!important}
+  .stage,.hub,.terminal{background:#fff!important;color:#23282B;border:1.5px solid #23282B;box-shadow:none}
+  .terminal.start{border-color:#E45415}
+  .hub{border:2px dotted #E45415}
+  .stage .k,.hub .k,.terminal .k{color:#B3400E}
+  .pur,.foot,.more{color:#333!important}
+  .branchc{box-shadow:none;border:1.5px solid #23282B;background:#F5EFE0}
+  .gate svg{filter:none}
+  .gate polygon.f{fill:#fff;stroke:#E45415}
+  .gate{color:#23282B}
+  .gate .k{color:#B3400E}
+  .e{opacity:1!important}
+  .e.flow{stroke:#23282B}.e.no{stroke:#555}.e.branch,.e.merge{stroke:#777}
+  .mk-flow{fill:#23282B}.mk-no{fill:#555}.mk-branch{fill:#777}
+  .el{background:#fff;color:#23282B!important;box-shadow:none;opacity:1!important}
+  .print-doc{display:block;color:#1d2124;font-size:10.5pt;line-height:1.42}
+  .pd-title h1{font-size:22pt;text-transform:uppercase;color:#23282B}
+  .pd-title h1 .bn{color:#E45415}
+  .pd-title p{margin:2px 0 10px;color:#444}
+  .pd-legend{font-size:9.5pt;color:#333;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin-bottom:12px}
+  .pd-phase{break-before:auto}
+  .pd-phase > h2{font-size:17pt;text-transform:uppercase;border-bottom:3px solid #E45415;padding-bottom:3px;margin:16px 0 8px;color:#23282B;break-after:avoid}
+  .pd-phase > h2 .n{color:#E45415}
+  .pd-node{break-inside:avoid;border:1px solid #cfc7b5;border-left:5px solid #23282B;border-radius:6px;padding:8px 12px;margin:0 0 9px;background:#fff}
+  .pd-node.gate-p{border-left-color:#E45415;background:#FFF8F3}
+  .pd-node.branch-p{background:#F8F4EA}
+  .pd-node h3{font-size:13.5pt;text-transform:uppercase;color:#23282B}
+  .pd-node .pk{font:700 8.5pt/1.2 var(--fh);text-transform:uppercase;letter-spacing:.08em;color:#B3400E}
+  .pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+  .pd-node h4{font-size:9.5pt;text-transform:uppercase;letter-spacing:.06em;color:#B3400E;margin:6px 0 1px}
+  .pd-node ul{margin:0;padding-left:16px}
+  .pd-node li{margin:0}
+  .pd-node p{margin:2px 0}
+  .pd-node .cb{list-style:none;padding-left:0}
+  .pd-node .cb li::before{content:"\2610  ";font-size:11pt}
+  .pd-node .cb li.done::before{content:"\2611  "}
+  .pd-table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-top:4px}
+  .pd-table th,.pd-table td{border:1px solid #cfc7b5;padding:4px 6px;vertical-align:top;text-align:left}
+  .pd-table th{background:#F5EFE0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gateFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3532"/><stop offset="1" stop-color="#2a2b2c"/>
+    </linearGradient>
+  </defs>
+</svg>
+<header class="masthead">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"></div>
+    <div>
+      <h1><span class="bn">48PEGASUS</span><span class="sep">|</span>From Idea to Revenue</h1>
+      <p class="sub">The Dashboard &amp; Web App Product Lifecycle</p>
+    </div>
+  </div>
+  <div class="head-actions">
+    <div class="seg viewtoggle" role="group" aria-label="View">
+      <button type="button" class="btn" id="btnCanvas" aria-pressed="true">Flowchart</button>
+      <button type="button" class="btn" id="btnList" aria-pressed="false">List view</button>
+    </div>
+    <button type="button" class="btn" id="btnDetail" aria-pressed="false" title="Show key activities and suggested owner on every card">Detailed cards</button>
+    <button type="button" class="btn" id="btnPrint" title="Print the full workflow with essential details">Print</button>
+  </div>
+</header>
+<nav class="toolbar" aria-label="Flowchart controls">
+  <div class="filters" role="group" aria-label="Filter by phase" id="filters"><span class="lbl" aria-hidden="true">Phase</span></div>
+  <div class="zoom" role="group" aria-label="Zoom controls">
+    <button type="button" class="btn" id="zOut" aria-label="Zoom out" title="Zoom out (−)">&minus;</button>
+    <button type="button" class="btn" id="zoomPct" aria-label="Zoom level; activate to reset to 100%" title="Reset to 100%">100%</button>
+    <button type="button" class="btn" id="zIn" aria-label="Zoom in" title="Zoom in (+)">+</button>
+    <button type="button" class="btn" id="zFit" title="Reset view to fit the whole workflow (0)">Reset to fit</button>
+  </div>
+</nav>
+<main>
+  <section id="canvasView" aria-label="Interactive flowchart">
+    <div class="print-head"><h1><span class="bn">48PEGASUS</span> | From Idea to Revenue</h1><p>The Dashboard &amp; Web App Product Lifecycle — workflow overview. Detailed guidance for every stage and gate follows on the next pages.</p></div>
+    <div id="viewport" role="region" aria-label="Flowchart canvas. Use Tab to move through steps." aria-describedby="canvasHelp">
+      <div id="world"></div>
+    </div>
+    <aside class="legend" id="legend" aria-label="Legend" data-collapsed="false">
+      <h2>Legend <button type="button" class="icon-btn" id="legendToggle" aria-expanded="true" aria-controls="legendBody">Hide</button></h2>
+      <div class="lg-body" id="legendBody">
+        <div class="lg-row"><svg width="44" height="22" aria-hidden="true"><rect x="2" y="2" width="40" height="18" rx="5" fill="#2e3437" stroke="rgba(245,239,224,.3)"/><rect x="2" y="6" width="3" height="10" fill="#E45415"/></svg>Stage (click for guidance)</div>
+        <div class="lg-row"><svg width="44" height="26" aria-hidden="true"><polygon points="22,2 42,13 22,24 2,13" fill="#2f2e2d" stroke="#E45415" stroke-width="2"/></svg>Decision gate</div>
+        <div class="lg-row"><svg width="44" height="22" aria-hidden="true"><rect x="2" y="2" width="40" height="18" rx="5" fill="#F5EFE0"/></svg>Product-model option</div>
+        <div class="lg-row"><svg width="44" height="22" aria-hidden="true"><rect x="2" y="2" width="40" height="18" rx="9" fill="#2a2f32" stroke="rgba(245,239,224,.5)" stroke-dasharray="3 2"/></svg>Start / stopping point</div>
+        <div class="lg-row"><svg width="44" height="22" aria-hidden="true"><rect x="2" y="2" width="40" height="18" rx="5" fill="#332f2d" stroke="#F4885A" stroke-width="2" stroke-dasharray="1 3"/></svg>Roadmap hub</div>
+        <div class="lg-sep"></div>
+        <div class="lg-row"><svg width="44" height="12" aria-hidden="true"><line x1="2" y1="6" x2="42" y2="6" stroke="rgba(245,239,224,.7)" stroke-width="2.5"/></svg>Main flow</div>
+        <div class="lg-row"><svg width="44" height="12" aria-hidden="true"><line x1="2" y1="6" x2="42" y2="6" stroke="#E45415" stroke-width="3"/></svg>Yes / Pass</div>
+        <div class="lg-row"><svg width="44" height="12" aria-hidden="true"><line x1="2" y1="6" x2="42" y2="6" stroke="rgba(245,239,224,.75)" stroke-width="2.5" stroke-dasharray="7 5"/></svg>No / Fail — return path</div>
+        <div class="lg-row"><svg width="44" height="12" aria-hidden="true"><line x1="3" y1="6" x2="42" y2="6" stroke="#F4885A" stroke-width="3.5" stroke-dasharray="1 7" stroke-linecap="round"/></svg>Feedback loop</div>
+        <div class="lg-row"><svg width="44" height="12" aria-hidden="true"><line x1="2" y1="6" x2="42" y2="6" stroke="rgba(245,239,224,.5)" stroke-width="2"/></svg>Branch / reconnect</div>
+        <div class="lg-sep"></div>
+        <p id="canvasHelp" class="lg-help">Drag to pan · scroll or pinch to zoom. <kbd>Tab</kbd> moves through steps, <kbd>Enter</kbd> opens details, <kbd>→</kbd> next, <kbd>←</kbd> previous, <kbd>↑</kbd><kbd>↓</kbd> other connected paths, <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd> zoom/fit, <kbd>Esc</kbd> closes.</p>
+      </div>
+    </aside>
+  </section>
+  <section id="listView" aria-label="Vertical workflow"></section>
+  <section id="printDoc" class="print-doc" aria-hidden="true"></section>
+</main>
+<aside id="panel" role="dialog" aria-modal="false" aria-labelledby="pTitle">
+  <div class="p-head">
+    <span class="k" id="pKicker"></span>
+    <h2 id="pTitle" tabindex="-1"></h2>
+    <p class="lead" id="pLead"></p>
+    <button type="button" class="btn p-close" id="pClose" aria-label="Close details (Esc)">&times;</button>
+  </div>
+  <div class="p-body" id="pBody"></div>
+</aside>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<script>
+"use strict";
+/* =====================================================================
+   DATA — phases, nodes (stages, gates, options, terminals), edges
+   Planning guidance only: no prices, deadlines, results or commitments.
+   ===================================================================== */
+const PHASES = [
+  {id:"discover", n:"01", name:"Discover", desc:"Find a real customer and problem", band:0, c:[1,3]},
+  {id:"define",   n:"02", name:"Define", desc:"Choose the model and lock the first release", band:0, c:[4,7]},
+  {id:"design",   n:"03", name:"Design", desc:"Data, permissions and experience", band:1, c:[1,3]},
+  {id:"build",    n:"04", name:"Build & Verify", desc:"Technology, build, test and secure", band:1, c:[4,7]},
+  {id:"market",   n:"05", name:"Go to Market", desc:"Pilot, prepare, launch and sell", band:2, c:[1,5]},
+  {id:"operate",  n:"06", name:"Operate", desc:"Measure value, maintain, improve or retire", band:2, c:[6,7]}
+];
+const OWNER_NOTE = "Suggested responsibility — adapt to the size and skills of your team.";
+
+const NODES = [
+ {id:"start", type:"terminal", cls:"start", phase:"discover", col:1, row:"main",
+  kicker:"Start", title:"A product idea", short:"An observed problem or opportunity worth investigating.",
+  body:["Every product in this lifecycle starts as an unproven idea: a recurring frustration you have seen, a request from potential customers, or a gap in existing tools.",
+        "Treat it as a hypothesis. Nothing is designed or built until Stage 1 produces evidence."],
+  steps:["Write the idea in one sentence: who has the problem and what they would gain.","List what you already know and what you are assuming.","Move straight to Stage 1 to test it against real people."],
+  owner:"Founder or product lead."},
+
+ {id:"s1", type:"stage", num:1, phase:"discover", col:2, row:"main",
+  title:"Identify the customer and problem",
+  short:"Who buys, what hurts today, and the outcome worth paying for.",
+  purpose:"Establish a specific buyer and a real, recurring problem before any design or code, so everything that follows is anchored to evidence rather than assumption.",
+  activities:["Define the target buyer: role, type of organisation and who approves the purchase — plus the day-to-day user if different.",
+    "Map their current workflow step by step, including the spreadsheets, tools and manual work involved.",
+    "Record frustrations in their own words: time lost, errors, missing visibility, rework.",
+    "List existing alternatives — competing products, spreadsheets, agencies, doing nothing — and where each falls short.",
+    "Gather evidence of demand: interviews, repeated requests, community or search activity, and stronger signals such as pre-orders or letters of intent where appropriate.",
+    "Write the outcome they would pay for as a change in their work (“see X without doing Y”), not a feature list."],
+  inputs:["The product idea or observed opportunity","Access to people in the target audience","Notes from sales, support or community conversations, if any","Public information on existing alternatives"],
+  deliverables:["Customer profile (buyer and user)","Current-workflow map with pain points","Alternatives comparison","Demand evidence log with sources and dates","Problem and outcome statement"],
+  owner:"Founder or product lead, with input from anyone in a customer-facing role.",
+  checklist:["Target buyer and user are named specifically","Current workflow documented from real conversations","Main alternatives listed with their gaps","Demand evidence recorded with sources","Outcome statement reviewed with people from the target audience"],
+  next:"Take the evidence to Gate 1 and decide whether demand is real.", nextTo:"g1"},
+
+ {id:"g1", type:"gate", gnum:1, phase:"discover", col:3, row:"main", after:"Stage 01",
+  title:"Is there evidence of demand?",
+  checks:"Whether real buyers have the problem, care enough to change, and would pay for the outcome — based on evidence, not enthusiasm.",
+  criteria:["Target buyers describe the problem consistently, without being prompted","The outcome is something they say they would pay for, or already spend time or money working around","Evidence comes from several independent sources, not one conversation","Existing alternatives leave a clear gap"],
+  evidence:["Demand evidence log","Interview notes and quotes","Alternatives comparison"],
+  owner:"Founder or product lead, ideally reviewed by someone not invested in the idea.",
+  yesWhy:"Move on to decide how the product will be delivered.",
+  noWhy:"Do not design or build. Pivot to a sharper problem or segment, or park the idea."},
+
+ {id:"park", type:"terminal", cls:"stop", phase:"discover", col:3, row:"bot",
+  kicker:"Stopping point", title:"Pivot or park the idea", short:"Re-run Stage 1 with a new angle — or stop with the research archived.",
+  body:["Gate 1 failing is a useful result: it prevents building something without a buyer.",
+        "Pivot: change the segment, the problem or the outcome and repeat Stage 1 with the new hypothesis.",
+        "Park: if no promising angle remains, stop here. Archive the research, record why demand was not found and what signal would make the idea worth revisiting. This is an explicit, valid end point."],
+  steps:["Record what the evidence showed and what it did not","Decide: pivot (return to Stage 1) or park (stop)","If parking, archive notes and define a revisit trigger"],
+  owner:"Founder or product lead."},
+
+ {id:"s2", type:"stage", num:2, phase:"define", col:4, row:"main",
+  title:"Choose the product model",
+  short:"Template, hosted subscription or custom build — pick how value is delivered.",
+  purpose:"Decide how the product reaches the customer, because the model changes delivery, customer setup, data responsibility, support and long-term maintenance.",
+  activities:["Compare the three models (template, hosted subscription, custom build) against the customer profile and outcome statement.",
+    "Consider how the buyer prefers to buy — one-off purchase, subscription or project — based on what research showed.",
+    "Assess who stores and protects customer data under each model.",
+    "Estimate the support and maintenance effort each model creates for your team.",
+    "Check whether a staged path makes sense (for example, a template first and a hosted app later) and record the reasoning.",
+    "Record the decision and the signals that would make you revisit it."],
+  inputs:["Customer profile and outcome statement (Stage 1)","Demand evidence","Team skills and capacity","Buyer constraints such as security reviews, data location or IT policies"],
+  deliverables:["Product-model decision record","Model comparison: delivery, setup, data storage, support, maintenance","List of implications for Stages 3–12"],
+  owner:"Founder or product lead, with technical lead input.",
+  checklist:["All three models considered against the evidence","Data responsibility understood for the chosen model","Support and maintenance implications written down","Decision and revisit triggers recorded","Model-specific notes shared with design and build owners"],
+  next:"Follow the chosen model branch, then reconnect at Stage 3 to define the first release.", nextTo:"s3", compare:true},
+
+ {id:"bT", type:"branch", phase:"define", col:5, row:"top", kicker:"Option A", title:"Downloadable template", short:"Customer runs it in their own tools.",
+  m:{delivery:"A file or package (for example a spreadsheet, dashboard workbook or code starter) delivered by download link or licence key after verified payment.",
+     setup:"The customer installs or imports it into their own software, connects their own data and follows a setup guide.",
+     data:"Lives in the customer’s own files or accounts. You usually hold only order and licence records — not their business data.",
+     support:"Documentation, a setup guide and a clearly defined support scope stated in the terms.",
+     maintenance:"Versioned releases. Customers download updates; you track compatibility with the host software."},
+  downstream:["Stage 4 focuses on the template’s structure and the permissions available in the customer’s own tool.","Stage 10: the download link or licence must only be issued after verified payment.","Stage 12: publish versioned updates and compatibility notes."]},
+ {id:"bH", type:"branch", phase:"define", col:5, row:"main", kicker:"Option B", title:"Hosted subscription app", short:"You operate it; customers sign in.",
+  m:{delivery:"A web application customers reach through their own account, usually on recurring billing.",
+     setup:"Sign-up, workspace creation, inviting teammates, importing data and guided onboarding.",
+     data:"Stored in infrastructure you operate. Each customer’s data must be securely separated (tenant isolation), backed up and retained according to policy.",
+     support:"Ongoing: in-app help, a support channel, and status and incident communication.",
+     maintenance:"Continuous — monitoring, security updates, backups, restore tests and releases that reach every customer at once."},
+  downstream:["Stage 4 designs tenant isolation; Stage 8 tests it through the interface and the API.","Stages 10–11 connect billing events to access: purchase, failed payment, cancellation, plan changes.","Stage 12 carries the heaviest ongoing operations load of the three models."]},
+ {id:"bC", type:"branch", phase:"define", col:5, row:"bot", kicker:"Option C", title:"Custom-built system", short:"Built to one client’s specification.",
+  m:{delivery:"A project delivered to one client against an agreed specification, in their environment or a dedicated one.",
+     setup:"Discovery, requirements sign-off, integration with the client’s systems, handover and training.",
+     data:"Stored where the agreement specifies — client infrastructure or dedicated hosting — with ownership and access documented.",
+     support:"As defined in the agreement, for example a warranty period or a support plan, with the scope written explicitly.",
+     maintenance:"Change requests and scheduled updates under a maintenance agreement, plus handover documentation and code-ownership terms."},
+  downstream:["Stage 3 specification becomes part of the client agreement.","Stage 9 pilot becomes client acceptance testing.","Stage 10 ‘sales’ becomes proposal, agreement, invoicing and handover."]},
+
+ {id:"s3", type:"stage", num:3, phase:"define", col:6, row:"main",
+  title:"Define the first release",
+  short:"Lock the launch scope and acceptance criteria; park the rest.",
+  purpose:"Turn the problem and the chosen model into a specific, testable first release — small enough to build, verify and support well.",
+  activities:["List the essential features, each tied directly to the outcome statement.",
+    "Inventory the pages and screens, and the input fields each one needs (type, required or optional, validation rules).",
+    "Specify calculations and business rules, with worked examples.",
+    "Define reports and exports: what they show, filters and formats.",
+    "Identify required integrations and what happens when one is unavailable.",
+    "Write explicit exclusions — what is not in this release.",
+    "Write plain, testable acceptance criteria for every feature.",
+    "Split the backlog into Launch requirements and Future enhancements."],
+  inputs:["Problem/outcome statement and demand evidence","Product-model decision","Roadmap items and customer feedback (on later release cycles)"],
+  deliverables:["First-release specification","Page and input-field inventory","Calculation rules with worked examples","Acceptance criteria","Launch vs Future backlog","Exclusions list"],
+  owner:"Product lead, with the technical lead and a customer representative reviewing.",
+  checklist:["Every launch feature traces back to the outcome statement","Calculations have worked examples","Acceptance criteria are testable","Exclusions written and agreed","Future enhancements parked in the roadmap, not in the launch scope"],
+  next:"Take the specification to Gate 2 for a scope and viability decision.", nextTo:"g2"},
+
+ {id:"g2", type:"gate", gnum:2, phase:"define", col:7, row:"main", after:"Stage 03",
+  title:"Is the scope clear and financially workable?",
+  checks:"Whether the first release is defined well enough to design and build, and whether the expected effort, running-cost categories and support load are acceptable for the business under the chosen model.",
+  criteria:["Every launch feature has testable acceptance criteria","Exclusions and Future enhancements are agreed","Effort, running-cost categories and support load are understood and acceptable to the business","The team has, or can arrange, the skills the scope needs","Re-confirmed once Stage 6 produces a technology and cost estimate"],
+  evidence:["First-release specification","Launch vs Future backlog","Rough effort and operating-cost categories","Product-model decision"],
+  owner:"Founder or product lead, with technical lead and whoever manages finances.",
+  yesWhy:"Proceed to plan the data and permissions.",
+  noWhy:"If the scope is unclear, return to Stage 3. If the model itself is not financially workable, return to Stage 2."},
+
+ {id:"s4", type:"stage", num:4, phase:"design", col:1, row:"main",
+  title:"Plan the data and permissions",
+  short:"Records, roles, access and retention — and each customer’s data kept separate.",
+  purpose:"Design the data structure and access rules before screens are built, so every page reads and writes the right data for the right person.",
+  activities:["Model the records (entities), their fields and the relationships between them.",
+    "Define user roles — for example owner, admin, member, viewer — and what each can see and change.",
+    "Write access-control rules at record level, not just page level.",
+    "List data sources (manual entry, imports, integrations) with ownership and refresh frequency.",
+    "Define exports: formats, who may export and what is included.",
+    "Set retention and deletion rules, including what happens when an account closes.",
+    "Hosted business apps: design secure separation between customers’ data — every read and write scoped to the customer’s account and enforced on the server, never only hidden in the interface.",
+    "Note audit needs: who changed what, and when."],
+  inputs:["First-release specification","Product-model decision","Applicable data-protection and customer security requirements"],
+  deliverables:["Data model / entity-relationship diagram","Roles and permissions matrix","Data-source and integration map","Export and retention policy","Tenant-isolation approach (hosted apps)"],
+  owner:"Technical lead, with product lead review.",
+  checklist:["Every page’s data is covered by the model","Permissions matrix reviewed against real user roles","Customer-data separation enforced server-side (hosted apps)","Retention and deletion rules written","Export rules defined"],
+  next:"Use the data model and permissions to design the experience in Stage 5.", nextTo:"s5"},
+
+ {id:"s5", type:"stage", num:5, phase:"design", col:2, row:"main",
+  title:"Design the experience",
+  short:"Journeys, wireframes, dashboards, forms — and every state.",
+  purpose:"Design how people complete their real tasks on desktop and mobile, including the moments when things are loading, empty or going wrong.",
+  activities:["Map user journeys for each role’s main tasks, starting from the outcome statement.",
+    "Sketch wireframes, then design dashboard layouts that put the most important information first.",
+    "Design detailed working pages: tables, filters, record views and edit flows.",
+    "Design forms with clear labels, validation messages and sensible defaults.",
+    "Define navigation and information architecture.",
+    "Design mobile views for the tasks people actually do on phones.",
+    "Design loading, empty, error and success states for every key screen.",
+    "Check accessibility: contrast, keyboard use, focus order, labels and text size.",
+    "Plan help routes: in-context tips, documentation links and a way to contact support."],
+  inputs:["First-release specification and acceptance criteria","Data model and permissions","Brand guidelines","Current-workflow map"],
+  deliverables:["User journey maps","Wireframes and high-fidelity designs","Component and state inventory","Mobile layouts","Accessibility notes","Clickable prototype (optional)"],
+  owner:"Product designer (UX/UI), with the product lead and a customer representative.",
+  checklist:["Main journeys designed end to end","Loading, empty, error and success states designed for key screens","Mobile views covered","Accessibility checks completed","Help routes visible","Reviewed with representative users"],
+  next:"Present the design for approval at Gate 3.", nextTo:"g3"},
+
+ {id:"g3", type:"gate", gnum:3, phase:"design", col:3, row:"main", after:"Stage 05",
+  title:"Is the design approved?",
+  checks:"Whether the designs cover the main tasks, every key state and device, and are feasible to build within the agreed scope.",
+  criteria:["Journeys cover the main tasks for each role","Loading, empty, error and success states are designed","Mobile and accessibility needs are addressed","Representative users could follow the prototype or walkthrough","The technical lead confirms the design fits the data model and scope"],
+  evidence:["Designs and prototype","Review notes from representative users","Accessibility notes"],
+  owner:"Product lead approves, with designer and technical lead.",
+  yesWhy:"Proceed to technology choices and cost estimates.",
+  noWhy:"Revise the design in Stage 5 and present again."},
+
+ {id:"s6", type:"stage", num:6, phase:"build", col:4, row:"main",
+  title:"Choose technology and estimate costs",
+  short:"Pick the stack; understand running costs, support load and portability.",
+  purpose:"Choose technology that fits the product model, the team and the data needs — and understand what it will take to run, support and, if necessary, move it.",
+  activities:["Evaluate hosting against reliability, region and scaling needs.",
+    "Choose a database that suits the data model and the isolation approach.",
+    "Select authentication: sign-in, password reset, and optional single sign-on or multi-factor.",
+    "Choose file storage plus the backup and restore approach.",
+    "Confirm integrations: API limits, terms of use and failure behaviour.",
+    "Choose a payment provider that supports server-side payment confirmation (signed webhooks) and subscription events.",
+    "Assess optional AI features for real value, data handling, cost behaviour and failure modes — include them only where they serve the outcome.",
+    "Estimate ongoing operating-cost categories and support workload, using each vendor’s current published pricing at the time of planning.",
+    "Document code ownership, licensing, vendor lock-in and portability: how you would export data or move hosts."],
+  inputs:["Data model and permissions","Approved designs","Product-model decision","Team skills"],
+  deliverables:["Technology decision record","Operating-cost estimate by category, with sources","Support-workload estimate","Ownership and portability notes","Environment plan: development, testing, production"],
+  owner:"Technical lead, with the founder or finance owner reviewing the cost estimate.",
+  checklist:["Every technology choice has a recorded reason","Payment provider supports trusted server-side confirmation","Operating-cost categories estimated with sources","Data-export and portability path documented","Gate 2 re-checked if the estimate changes viability"],
+  next:"Start the build in Stage 7. If the estimate makes the plan unworkable, re-check Gate 2 and rescope before building.", nextTo:"s7"},
+
+ {id:"s7", type:"stage", num:7, phase:"build", col:5, row:"main",
+  title:"Build the functional product",
+  short:"Real interface, real data, permissions, workflows and exports.",
+  purpose:"Build a working product against the specification — with real storage and real permissions, not a mock-up.",
+  activities:["Set up version control, branching and code review.",
+    "Create separate development, testing and production environments where applicable.",
+    "Build the interface from the approved designs, including every state.",
+    "Implement real data storage and the data model.",
+    "Enforce permissions and customer-data separation on the server.",
+    "Implement workflows, calculations and business rules from the worked examples.",
+    "Build search, imports (with validation and clear error reports) and exports.",
+    "Add logging and error reporting to support monitoring later.",
+    "Keep setup, configuration and release notes up to date."],
+  inputs:["Specification and acceptance criteria","Approved designs","Data model and permissions","Technology decision record","Defects returned from Gates 4 and 5"],
+  deliverables:["Working build in the test environment","Source code in version control","Configuration and environment documentation","Release notes for the test build"],
+  owner:"Developers / engineering lead.",
+  checklist:["Code in version control with review","Environments separated where applicable","Permissions enforced server-side","Calculations match the worked examples","Imports reject invalid data with clear messages","Exports produce correct files"],
+  next:"Hand the build to Stage 8 for testing and security checks.", nextTo:"s8"},
+
+ {id:"s8", type:"stage", num:8, phase:"build", col:6, row:"main",
+  title:"Test and secure",
+  short:"Prove it works, fails safely and keeps every customer’s data separate.",
+  purpose:"Confirm the product meets its acceptance criteria and holds up under the mistakes, failures and misuse that real use will bring.",
+  activities:["Functional testing against every acceptance criterion.",
+    "Mobile layout testing at real device sizes.",
+    "Accessibility testing: keyboard, screen-reader basics, contrast and focus.",
+    "Invalid-input testing: empty, oversized, malformed and unexpected values.",
+    "Duplicate-action testing: double clicks, repeated submissions, retried payments.",
+    "Account recovery: password reset, lost access, email change.",
+    "Customer-data isolation: try to read or change another account’s data through both the interface and the API.",
+    "Payment access: confirm access follows only verified payment events; test failed, refunded and cancelled payments.",
+    "Backup restoration: restore a backup into a test environment and verify the data.",
+    "Recovery from failures: integration outages, timeouts and deployment rollback.",
+    "Review dependencies and configuration for known security issues."],
+  inputs:["Working build","Acceptance criteria","Test data (never real customer data without consent)","Permissions matrix"],
+  deliverables:["Test plan and results","Defect list with severity","Security review notes","Backup-restore verification record","Go / no-go recommendation"],
+  owner:"QA / test lead with the technical lead; an independent security reviewer where possible.",
+  checklist:["All critical acceptance criteria pass","Isolation tests pass through interface and API","Payment-access tests pass for success, failure, refund and cancellation","A backup has been restored and verified","No open critical defects"],
+  next:"Present the results at Gate 4.", nextTo:"g4"},
+
+ {id:"g4", type:"gate", gnum:4, phase:"build", col:7, row:"main", after:"Stage 08", pf:true,
+  title:"Have critical tests passed?",
+  checks:"Whether the build is safe to put in front of real users: functionality, data isolation, payment access, recovery and accessibility.",
+  criteria:["Critical acceptance criteria pass","Customer-data isolation verified","Payment-access tests pass","Backup restore verified","No open critical or high-severity security defects"],
+  evidence:["Test results","Defect list","Security review notes","Restore record"],
+  owner:"QA / test lead and technical lead jointly.",
+  yesWhy:"Proceed to a customer pilot.",
+  noWhy:"Return defects to Stage 7, fix them, and re-test in Stage 8."},
+
+ {id:"s9", type:"stage", num:9, phase:"market", col:1, row:"main",
+  title:"Run a customer pilot",
+  short:"Representative users do real work; you watch, learn and fix.",
+  purpose:"Confirm with real people that the product delivers its intended value before a wider release.",
+  activities:["Recruit representative users who match the customer profile.",
+    "Agree pilot terms: scope, data handling and feedback expectations.",
+    "Have pilot users complete real tasks with their own or realistic data.",
+    "Observe sessions and note where people hesitate, make errors or ask for help.",
+    "Collect structured feedback on value, ease of use and missing essentials.",
+    "Triage findings into defects, friction and future enhancements (to the roadmap).",
+    "Fix defects and friction that block the main workflow, then re-test.",
+    "Check the results against the outcome statement: does the product deliver the intended value?",
+    "Custom builds: run this stage as client acceptance testing."],
+  inputs:["Build that passed Gate 4","Pilot participant list","Pilot guide and feedback form","Outcome statement"],
+  deliverables:["Pilot findings report","Prioritised fix list","Roadmap additions","Value notes in participants’ own words"],
+  owner:"Product lead, with the designer and a developer available for fixes.",
+  checklist:["Participants are representative of the customer profile","Each participant attempted the main workflow and outcomes are recorded","Findings triaged","Blocking fixes made and re-tested","Feedback added to the roadmap"],
+  next:"Take the findings to Gate 5.", nextTo:"g5"},
+
+ {id:"g5", type:"gate", gnum:5, phase:"market", col:2, row:"main", after:"Stage 09",
+  title:"Can pilot users complete the main workflow?",
+  checks:"Whether representative users, without hand-holding, can complete the main workflow and reach the outcome the product promises.",
+  criteria:["Pilot users completed the main workflow without assistance","No blocking defects remain","Friction points that stop the main task are resolved","Participants confirm the outcome matters to them"],
+  evidence:["Pilot findings report","Session notes","Fix list status"],
+  owner:"Product lead.",
+  yesWhy:"Proceed to prepare sales and onboarding.",
+  noWhy:"Return to Stage 7 to fix friction and defects (or to Stage 5 if the design itself is the cause), re-test, then re-pilot."},
+
+ {id:"s10", type:"stage", num:10, phase:"market", col:3, row:"main",
+  title:"Prepare sales and onboarding",
+  short:"Product page, pricing structure, checkout — and access from verified payment only.",
+  purpose:"Make it possible for a customer to understand the product, buy it, receive the correct access and get started — without manual workarounds.",
+  activities:["Write the product page: the problem, the outcome, who it is for, what is included and excluded.",
+    "Record a demo and capture real screenshots from the product.",
+    "Define the pricing structure (for example one-off, tiers or per seat). Actual prices are your own business decision.",
+    "Prepare terms of service, privacy policy and refund/cancellation terms, with appropriate legal review.",
+    "Write documentation: getting started, FAQs and troubleshooting.",
+    "Configure checkout with the payment provider.",
+    "Grant access only from trusted payment verification: a server-side, signature-verified confirmation from the payment provider (for example a webhook). Visiting a checkout-success page must never grant access on its own.",
+    "Build onboarding: welcome message, first-run guide, sample data or import help.",
+    "Set up support routes — help centre, contact form or email — with response expectations you can actually meet.",
+    "Verify end to end: purchase → account created → correct access level, for every plan."],
+  inputs:["Pilot-validated product","Pricing-structure decision","Brand assets","Payment provider account","Legal review of terms"],
+  deliverables:["Product page and demo","Screenshots","Pricing structure","Terms and policies","Documentation","Checkout with verified-payment access","Onboarding flow","Support routes"],
+  owner:"Marketing / sales lead and product lead; the technical lead owns checkout and access logic.",
+  checklist:["Access is granted only after server-side verified payment","Opening the success URL without paying grants nothing (tested)","Purchase → account → correct access verified for every plan","Terms and policies reviewed","Documentation and support routes ready"],
+  next:"Check launch readiness at Gate 6.", nextTo:"g6"},
+
+ {id:"g6", type:"gate", gnum:6, phase:"market", col:4, row:"main", after:"Stage 10",
+  title:"Are sales, access and support ready?",
+  checks:"Whether a new customer can buy, receive exactly the right access, get started and get help — end to end, without manual fixes.",
+  criteria:["Test purchase → account → correct access works for every plan","Access depends only on verified payment events","Product page, demo, terms and documentation are complete","Support routes are staffed and monitored","Onboarding gets a new user to the first meaningful result"],
+  evidence:["End-to-end purchase test record","Webhook / payment-event test results","Support plan"],
+  owner:"Product lead, with sales, support and technical leads.",
+  yesWhy:"Proceed to launch and sell.",
+  noWhy:"Return to Stage 10 and close the readiness gaps."},
+
+ {id:"s11", type:"stage", num:11, phase:"market", col:5, row:"main",
+  title:"Launch and sell",
+  short:"Controlled release, then demos and sales — with access rules that hold.",
+  purpose:"Put the product into production safely, start with a controlled group, then sell to targeted customers.",
+  activities:["Deploy the production version from version control.",
+    "Verify the domain, HTTPS certificate and email sending.",
+    "Confirm monitoring and alerts for uptime, errors and payment events.",
+    "Confirm backups are running and the rollback process is documented and rehearsed.",
+    "Start with a controlled release, for example pilot users or an invited group.",
+    "Then run targeted demonstrations with prospects who match the customer profile, and open sales.",
+    "Cancellation: access continues or ends as the published terms state, and a data export is offered.",
+    "Failed payment: notify the customer, apply the grace period your policy defines, then restrict access — driven by payment-provider events.",
+    "Access changes: upgrades, downgrades, seat changes and removed users take effect from verified events.",
+    "Track sales conversations, objections and support questions, and send them to the roadmap."],
+  inputs:["Gate 6 approval","Production environment","Sales materials","Support routes"],
+  deliverables:["Live production product","Launch checklist record","Monitoring dashboards","Sales pipeline notes","Billing-event handling verified in production"],
+  owner:"Technical lead (deployment), sales lead (demos and sales), support lead (customer contact).",
+  checklist:["Production deploy verified","Domain, HTTPS and email verified","Monitoring and alerts active","Backups running and rollback documented","Cancellation, failed-payment and access-change flows verified","Controlled release completed before wider sales"],
+  next:"Review real-world value at Gate 7, and send sales and support feedback to the roadmap.", nextTo:"g7"},
+
+ {id:"g7", type:"gate", gnum:7, phase:"operate", col:6, row:"main", after:"Stage 11 · and every review cycle",
+  title:"Is the live product delivering value?",
+  checks:"Whether real customers are reaching the promised outcome and the product is sustainable to run — reviewed after launch and at every review cycle.",
+  criteria:["Customers actively use the main workflow","Customer feedback confirms the outcome is being delivered","Support load is manageable","Operating costs are acceptable to the business","No unresolved security or reliability concerns"],
+  evidence:["Usage and monitoring data","Support and feedback themes","Operating-cost review"],
+  owner:"Product lead, with the founder.",
+  yesWhy:"Continue to maintain and improve in Stage 12.",
+  noWhy:"Diagnose why and re-plan through the roadmap. If value cannot realistically be restored, Stage 12’s retirement branch applies."},
+
+ {id:"s12", type:"stage", num:12, phase:"operate", col:7, row:"main",
+  title:"Maintain, improve or retire",
+  short:"Keep it secure and useful — or retire it responsibly.",
+  purpose:"Operate the product sustainably: keep it secure and reliable, improve it from feedback, and if it no longer serves customers, retire it responsibly.",
+  activities:["Fix bugs by severity and publish release notes.",
+    "Apply security updates to dependencies, platform and infrastructure.",
+    "Monitor uptime, errors, performance and payment events.",
+    "Provide support, and treat recurring questions as product signals.",
+    "Update integrations when third-party services change.",
+    "Run backups and periodic restore tests.",
+    "Review operating costs against usage on a regular schedule.",
+    "Collect customer feedback and add it to the product roadmap.",
+    "Retirement branch: if value cannot be restored, plan clear customer communication with notice, data export, migration guidance, then shutdown and deletion under the retention policy."],
+  inputs:["Monitoring and support data","Customer feedback","Cost reports","Product roadmap"],
+  deliverables:["Maintenance log","Release notes","Restore-test records","Cost-review notes","Updated roadmap","Retirement plan (if needed)"],
+  owner:"Product lead (priorities), technical lead (maintenance and security), support lead (customer contact).",
+  checklist:["Security updates current","Monitoring alerts reviewed","Latest restore test succeeded","Operating costs reviewed","Feedback logged in the roadmap","Retirement criteria defined in advance"],
+  next:"Return to Gate 7 every review cycle; send improvements through the roadmap to Stage 3; or follow the retirement branch.", nextTo:"g7"},
+
+ {id:"roadmap", type:"hub", phase:"operate", col:6, row:"top",
+  kicker:"Feedback loop", title:"Product roadmap & backlog", short:"Feedback from pilot, sales, support and customers becomes the next release.",
+  body:["The roadmap collects every signal from the live product — sales objections, support questions, pilot findings, customer requests and the results of Gate 7 reviews.",
+        "Items are triaged against the outcome statement. Urgent defects go straight to maintenance in Stage 12; everything else is prioritised into the next release, which starts again at Stage 3."],
+  steps:["Capture: log feedback with its source","Triage: defect, friction, or enhancement","Prioritise against the outcome statement and operating impact","Plan the next release in Stage 3 (it then passes through every gate again)"],
+  owner:"Product lead."},
+
+ {id:"retire", type:"terminal", cls:"stop", phase:"operate", col:7, row:"bot",
+  kicker:"Retirement branch", title:"Retire responsibly", short:"Notice, export, migration help — then a clean shutdown.",
+  body:["Used when Gate 7 repeatedly shows the product cannot deliver value or be operated sustainably, and no realistic improvement remains.",
+        "Retirement is planned, not abrupt: customers keep the ability to take their data with them."],
+  steps:["Record the retirement decision and reasons","Stop new sales; follow the published terms for existing customers","Communicate clearly with notice, explaining timing, export and alternatives","Provide data export in usable formats","Offer migration guidance or recommended alternatives","End billing as the terms state","Shut down services; delete data according to the retention policy","Confirm completion and archive records"],
+  owner:"Product lead and founder, with support and technical leads."},
+
+ {id:"end", type:"terminal", cls:"stop", phase:"operate", col:6, row:"bot",
+  kicker:"Stopping point", title:"Product retired", short:"Lifecycle complete. Lessons inform future ideas.",
+  body:["This is the defined end of the lifecycle: customers have been notified, data exported or deleted according to policy, billing has stopped and records are archived.",
+        "Capture lessons learned. Any new idea that comes from them starts again at ‘A product idea’."],
+  steps:["Customers notified and given time to export","Billing stopped","Data deleted per retention policy","Lessons learned recorded"],
+  owner:"Product lead."}
+];
+
+const EDGES = [
+ {f:"start",t:"s1",k:"flow",say:"Begin discovery"},
+ {f:"s1",t:"g1",k:"flow",say:"Review the evidence"},
+ {f:"g1",t:"s2",k:"yes",label:"Yes",say:"Yes — demand is evidenced"},
+ {f:"g1",t:"park",k:"no",label:"No",say:"No — evidence is weak or missing"},
+ {f:"park",t:"s1",k:"no",label:"Pivot",say:"Pivot — repeat Stage 1 with a new segment or problem"},
+ {f:"s2",t:"bT",k:"branch",say:"Option A — downloadable template"},
+ {f:"s2",t:"bH",k:"branch",say:"Option B — hosted subscription app"},
+ {f:"s2",t:"bC",k:"branch",say:"Option C — custom-built system"},
+ {f:"bT",t:"s3",k:"merge",say:"Reconnect — define the first release"},
+ {f:"bH",t:"s3",k:"merge",say:"Reconnect — define the first release"},
+ {f:"bC",t:"s3",k:"merge",say:"Reconnect — define the first release"},
+ {f:"s3",t:"g2",k:"flow",say:"Submit the scope for review"},
+ {f:"g2",t:"s4",k:"yes",label:"Yes · Continue to Design",say:"Yes — scope is clear and workable"},
+ {f:"g2",t:"s3",k:"no",label:"No · Tighten scope",say:"No — scope unclear: refine the specification"},
+ {f:"g2",t:"s2",k:"no",label:"No · Model not workable",say:"No — not financially workable: revisit the product model"},
+ {f:"s4",t:"s5",k:"flow",say:"Design on top of the data model"},
+ {f:"s5",t:"g3",k:"flow",say:"Present the design for approval"},
+ {f:"g3",t:"s6",k:"yes",label:"Yes",say:"Yes — design approved"},
+ {f:"g3",t:"s5",k:"no",label:"No · Revise design",say:"No — revise the design and present again"},
+ {f:"s6",t:"s7",k:"flow",say:"Start the build"},
+ {f:"s7",t:"s8",k:"flow",say:"Hand over for testing"},
+ {f:"s8",t:"g4",k:"flow",say:"Present the test results"},
+ {f:"g4",t:"s9",k:"yes",label:"Pass · Continue to Go to Market",say:"Pass — critical tests passed"},
+ {f:"g4",t:"s7",k:"no",label:"Fail · Fix & re-test",say:"Fail — fix defects, then re-test in Stage 8"},
+ {f:"s9",t:"g5",k:"flow",say:"Review the pilot results"},
+ {f:"g5",t:"s10",k:"yes",label:"Yes",say:"Yes — pilot users completed the main workflow"},
+ {f:"g5",t:"s7",k:"no",label:"No · Fix friction & defects",say:"No — fix friction and defects, re-test, then re-pilot", lseg:0},
+ {f:"s10",t:"g6",k:"flow",say:"Check launch readiness"},
+ {f:"g6",t:"s11",k:"yes",label:"Yes",say:"Yes — ready to launch"},
+ {f:"g6",t:"s10",k:"no",label:"No · Close the gaps",say:"No — close the readiness gaps"},
+ {f:"s11",t:"g7",k:"flow",say:"Review live value"},
+ {f:"s11",t:"roadmap",k:"feedback",label:"Sales & support",say:"Send sales and support feedback to the roadmap"},
+ {f:"g7",t:"s12",k:"yes",label:"Yes",say:"Yes — maintain and improve"},
+ {f:"g7",t:"roadmap",k:"no",label:"No · Diagnose & re-plan",say:"No — diagnose why, then re-plan via the roadmap"},
+ {f:"s12",t:"roadmap",k:"feedback",label:"Customer feedback",say:"Send customer feedback to the roadmap"},
+ {f:"s12",t:"g7",k:"feedback",label:"Next review cycle",say:"Re-check value at the next review cycle"},
+ {f:"s12",t:"retire",k:"branch",label:"Retirement branch",say:"Retire — only if value cannot be restored"},
+ {f:"roadmap",t:"s3",k:"feedback",label:"Next release cycle → Stage 3",say:"Plan the next release in Stage 3", lseg:1},
+ {f:"retire",t:"end",k:"flow",say:"Close out the product"}
+];
+</script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const world=$("#world"), viewport=$("#viewport"), panel=$("#panel"), live=$("#live"), listView=$("#listView"), printDoc=$("#printDoc");
+const byId=Object.fromEntries(NODES.map(n=>[n.id,n]));
+const phaseById=Object.fromEntries(PHASES.map(p=>[p.id,p]));
+const reduceMQ=matchMedia("(prefers-reduced-motion: reduce)");
+const mobileMQ=matchMedia("(max-width: 760px)");
+const ROWS=[52,30,"auto",44,"auto",44,"auto",30], GAP=72;
+const ROWOFF={hdr:0,laneT:1,top:2,laneM1:3,main:4,laneM2:5,bot:6,laneB:7,gap:8};
+const rowOf=(b,name)=>b*9+1+ROWOFF[name];
+const pad2=n=>String(n).padStart(2,"0");
+const MIN_S=.15, MAX_S=2.5;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const OUT={}, INC={}; NODES.forEach(n=>{OUT[n.id]=[];INC[n.id]=[];});
+EDGES.forEach((e,i)=>{e.i=i; OUT[e.f].push(e); INC[e.t].push(e);});
+
+function shortName(n){ if(n.type==="stage") return "Stage "+pad2(n.num); if(n.type==="gate") return "Gate "+n.gnum; return n.title; }
+function fullName(n){ if(n.type==="stage") return "Stage "+pad2(n.num)+" · "+n.title; if(n.type==="gate") return "Gate "+n.gnum+" · "+n.title; return n.title; }
+function word(e){ const src=byId[e.f];
+  if(e.k==="yes") return src.pf?"Pass":"Yes";
+  if(e.k==="no") return e.label? e.label.split(" · ")[0] : (src.pf?"Fail":"No");
+  return {flow:"Next",branch:"Option",merge:"Reconnect",feedback:"Loop"}[e.k]; }
+function rest(e){ const m=e.say.match(/^(.+?) — (.*)$/); if(!m) return e.say; return m[2].charAt(0).toUpperCase()+m[2].slice(1); }
+function announce(m){ live.textContent=""; setTimeout(()=>{live.textContent=m;},30); }
+
+/* ---------- checklist state ---------- */
+const LS="48pegasus-checklists-v1"; let checks={};
+try{checks=JSON.parse(localStorage.getItem(LS)||"{}")||{};}catch(_){checks={};}
+function saveChecks(){ try{localStorage.setItem(LS,JSON.stringify(checks));}catch(_){} }
+function progress(n){ if(!n.checklist) return null; let d=0; n.checklist.forEach((_,i)=>{ if(checks[n.id+":"+i]) d++; }); return [d,n.checklist.length]; }
+
+/* ---------- card markup ---------- */
+function ariaFor(n){
+  const ph=phaseById[n.phase].name;
+  if(n.type==="stage"){ const p=progress(n); return `Stage ${n.num} of 12: ${n.title}. ${ph} phase. Checklist ${p[0]} of ${p[1]} complete. Open details.`; }
+  if(n.type==="gate"){ const o=OUT[n.id].map(e=>`${word(e)} goes to ${shortName(byId[e.t])}`).join("; "); return `Decision gate ${n.gnum}: ${n.title} ${o}. Open details.`; }
+  return `${n.kicker||""}: ${n.title}. ${ph} phase. Open details.`;
+}
+function cardInner(n){
+  if(n.type==="stage"){
+    const p=progress(n);
+    return `<span class="k">Stage ${pad2(n.num)}</span><span class="ttl">${n.title}</span><span class="pur">${n.short}</span>`+
+      `<span class="more"><b>Key activities</b><ul>${n.activities.slice(0,3).map(a=>`<li>${a}</li>`).join("")}</ul><b>Suggested owner</b>${n.owner}</span>`+
+      `<span class="foot"><span class="prog" title="Completion checklist"><span class="bar"><i style="width:${p[0]/p[1]*100}%"></i></span><span class="pt">${p[0]}/${p[1]}</span></span><span class="more-link">Details ›</span></span>`;
+  }
+  if(n.type==="branch"){
+    return `<span class="k">${n.kicker}</span><span class="ttl">${n.title}</span><span class="pur">${n.short}</span>`+
+      `<span class="more"><b>Delivery</b>${n.m.delivery}<b>Data storage</b>${n.m.data}</span>`;
+  }
+  const ico=n.type==="terminal"?`<i class="ico" aria-hidden="true"></i>`:"";
+  return `<span class="k">${ico}${n.kicker}</span><span class="ttl">${n.title}</span><span class="pur">${n.short}</span>`+
+    `<span class="more"><b>Steps</b><ul>${n.steps.slice(0,3).map(a=>`<li>${a}</li>`).join("")}</ul></span>`;
+}
+function gateInner(n){
+  return `<svg viewBox="0 0 256 184" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon class="f" points="128,2 254,92 128,182 2,92"/><polygon class="in" points="128,11 241,92 128,173 15,92"/></svg>`+
+    `<span class="gt"><span class="k">Gate ${n.gnum}</span><span class="q">${n.title}</span></span>`;
+}
+function nodeClass(n){ return n.type==="stage"?"stage":n.type==="gate"?"gate":n.type==="branch"?"branchc":n.type==="hub"?"hub":"terminal "+n.cls; }
+
+/* ---------- build canvas ---------- */
+const nodeEl={}, laneEl={}, bandEl={}, edgeEl=[], labelEl=[];
+let svg, gEdges, labels;
+function buildCanvas(){
+  world.style.gridTemplateRows=[0,1,2].map(()=>ROWS.map(r=>typeof r==="number"?r+"px":r).join(" ")).join(` ${GAP}px `);
+  PHASES.forEach(p=>{
+    const d=document.createElement("div"); d.className="band"; d.dataset.phase=p.id;
+    d.style.gridColumn=`${p.c[0]} / ${p.c[1]+1}`; d.style.gridRow=`${rowOf(p.band,"hdr")} / ${rowOf(p.band,"laneB")+1}`;
+    d.innerHTML=`<div class="band-label"><span class="n">${p.n}</span><span>${p.name}</span><span class="d">${p.desc}</span></div>`;
+    world.appendChild(d); bandEl[p.id]=d;
+  });
+  [0,1,2].forEach(b=>{ ["laneT","laneM1","laneM2","laneB"].concat(b<2?["gap"]:[]).forEach(nm=>{
+    const l=document.createElement("div"); l.className="lane"; l.style.gridRow=String(rowOf(b,nm)); l.setAttribute("aria-hidden","true");
+    world.appendChild(l); laneEl[b+":"+nm]=l; }); });
+  svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.id="edges"; svg.setAttribute("aria-hidden","true");
+  svg.innerHTML=`<defs>${["flow","yes","no","feedback","branch"].map(k=>`<marker id="mk-${k}" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="mk-${k}" d="M0,1 L12,6 L0,11 Z"/></marker>`).join("")}</defs><g id="gEdges"></g>`;
+  world.appendChild(svg); gEdges=svg.querySelector("#gEdges");
+  labels=document.createElement("div"); labels.id="labels"; labels.setAttribute("aria-hidden","true"); world.appendChild(labels);
+  EDGES.forEach(e=>{
+    const p=document.createElementNS("http://www.w3.org/2000/svg","path");
+    p.setAttribute("class","e "+e.k); p.setAttribute("marker-end",`url(#mk-${e.k==="merge"?"branch":e.k})`);
+    p.dataset.f=e.f; p.dataset.t=e.t; gEdges.appendChild(p); edgeEl[e.i]=p;
+    if(e.label){ const l=document.createElement("div"); l.className="el "+(e.k==="merge"?"branch":e.k); l.textContent=e.label; labels.appendChild(l); labelEl[e.i]=l; }
+  });
+  const rowName={top:"top",main:"main",bot:"bot"};
+  NODES.forEach(n=>{
+    const ph=phaseById[n.phase];
+    const b=document.createElement("button"); b.type="button"; b.className="node "+nodeClass(n); b.dataset.id=n.id;
+    b.style.gridColumn=String(n.col); b.style.gridRow=String(rowOf(ph.band,rowName[n.row]));
+    b.innerHTML=n.type==="gate"?gateInner(n):cardInner(n);
+    b.setAttribute("aria-label",ariaFor(n));
+    b.addEventListener("click",()=>openPanel(n.id));
+    world.appendChild(b); nodeEl[n.id]=b;
+  });
+}
+
+/* ---------- geometry & connectors ---------- */
+function rpath(pts,r){
+  r=r||16; const p=[];
+  pts.forEach(q=>{ const l=p[p.length-1]; if(!l||Math.hypot(l[0]-q[0],l[1]-q[1])>.5) p.push(q); });
+  const s=[p[0]];
+  for(let i=1;i<p.length-1;i++){ const a=s[s.length-1],b=p[i],c=p[i+1];
+    const cr=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]); if(Math.abs(cr)>.5) s.push(b); }
+  if(p.length>1) s.push(p[p.length-1]);
+  let d=`M${s[0][0].toFixed(1)},${s[0][1].toFixed(1)}`;
+  for(let i=1;i<s.length-1;i++){ const a=s[i-1],b=s[i],c=s[i+1];
+    const d1=Math.hypot(b[0]-a[0],b[1]-a[1]), d2=Math.hypot(c[0]-b[0],c[1]-b[1]); const rr=Math.min(r,d1/2,d2/2);
+    const u=[(b[0]-a[0])/d1,(b[1]-a[1])/d1], v=[(c[0]-b[0])/d2,(c[1]-b[1])/d2];
+    d+=` L${(b[0]-u[0]*rr).toFixed(1)},${(b[1]-u[1]*rr).toFixed(1)} Q${b[0].toFixed(1)},${b[1].toFixed(1)} ${(b[0]+v[0]*rr).toFixed(1)},${(b[1]+v[1]*rr).toFixed(1)}`; }
+  const z=s[s.length-1]; d+=` L${z[0].toFixed(1)},${z[1].toFixed(1)}`;
+  return {d,pts:s};
+}
+const P=(b,s,f)=>{ f=f==null?.5:f; return s==="r"?[b.r,b.y+b.h*f]:s==="l"?[b.x,b.y+b.h*f]:s==="t"?[b.x+b.w*f,b.y]:[b.x+b.w*f,b.b]; };
+function H(a,b){ const p=P(a,"r"),q=P(b,"l"); if(Math.abs(p[1]-q[1])<3) return [p,[q[0],p[1]]]; const mx=(p[0]+q[0])/2; return [p,[mx,p[1]],[mx,q[1]],q]; }
+function HL(a,b){ const p=P(a,"l"),q=P(b,"r"); if(Math.abs(p[1]-q[1])<3) return [p,[q[0],p[1]]]; const mx=(p[0]+q[0])/2; return [p,[mx,p[1]],[mx,q[1]],q]; }
+function V(a,b){ const p=P(a,"b"),q=P(b,"t"); if(Math.abs(p[0]-q[0])<3) return [p,[p[0],q[1]]]; const my=(p[1]+q[1])/2; return [p,[p[0],my],[q[0],my],q]; }
+function VU(a,b){ const p=P(a,"t"),q=P(b,"b"); if(Math.abs(p[0]-q[0])<3) return [p,[p[0],q[1]]]; const my=(p[1]+q[1])/2; return [p,[p[0],my],[q[0],my],q]; }
+function loopTop(band,f,t){ return (B,L)=>{ const y=L(band+":laneM1"); return [P(B[f],"t"),[B[f].cx,y],[B[t].cx,y],P(B[t],"t")]; }; }
+const ROUTES={
+  "park>s1":B=>[P(B.park,"l"),[B.s1.cx,B.park.cy],P(B.s1,"b")],
+  "g2>s4":(B,L,X)=>{ const y=L("0:gap"); return [P(B.g2,"r"),[X.r1,B.g2.cy],[X.r1,y],[X.left,y],[X.left,B.s4.cy],P(B.s4,"l")]; },
+  "g2>s3":loopTop(0,"g2","s3"),
+  "g2>s2":(B,L)=>{ const y=L("0:laneB"); return [P(B.g2,"b"),[B.g2.cx,y],[B.s2.cx,y],P(B.s2,"b")]; },
+  "g3>s5":loopTop(1,"g3","s5"),
+  "g4>s7":loopTop(1,"g4","s7"),
+  "g4>s9":(B,L,X)=>{ const y=L("1:gap")-14; return [P(B.g4,"r"),[X.r1,B.g4.cy],[X.r1,y],[X.left,y],[X.left,B.s9.cy],P(B.s9,"l")]; },
+  "g5>s7":(B,L)=>{ const y=L("1:gap")+14; return [P(B.g5,"t"),[B.g5.cx,y],[B.s7.cx,y],P(B.s7,"b")]; },
+  "g6>s10":loopTop(2,"g6","s10"),
+  "g7>roadmap":B=>VU(B.g7,B.roadmap),
+  "s11>roadmap":B=>[P(B.s11,"t"),[B.s11.cx,B.roadmap.cy],P(B.roadmap,"l")],
+  "s12>roadmap":B=>[P(B.s12,"t"),[B.s12.cx,B.roadmap.cy],P(B.roadmap,"r")],
+  "roadmap>s3":(B,L,X)=>{ const y1=L("2:laneT"), y2=L("0:laneM2"); return [P(B.roadmap,"t"),[B.roadmap.cx,y1],[X.r2,y1],[X.r2,y2],[B.s3.cx,y2],P(B.s3,"b")]; },
+  "s12>g7":(B,L)=>{ const y=L("2:laneM2"), p=P(B.s12,"b",.26); return [p,[p[0],y],[B.g7.cx,y],P(B.g7,"b")]; },
+  "s12>retire":B=>{ const p=P(B.s12,"b",.74); return [p,[p[0],B.retire.y]]; },
+  "retire>end":B=>HL(B.retire,B.end)
+};
+let GEO=null;
+const printMQ=matchMedia("print");
+function draw(){
+  if(!viewport.clientWidth||printMQ.matches) return false;
+  const W=world.offsetWidth, Hh=world.offsetHeight;
+  svg.setAttribute("width",W); svg.setAttribute("height",Hh); svg.setAttribute("viewBox",`0 0 ${W} ${Hh}`);
+  const B={};
+  NODES.forEach(n=>{ const el=nodeEl[n.id]; const x=el.offsetLeft,y=el.offsetTop,w=el.offsetWidth,h=el.offsetHeight; B[n.id]={x,y,w,h,cx:x+w/2,cy:y+h/2,r:x+w,b:y+h}; });
+  const L=k=>{ const el=laneEl[k]; return el.offsetTop+el.offsetHeight/2; };
+  let bl=Infinity,br=-Infinity; Object.values(bandEl).forEach(el=>{ bl=Math.min(bl,el.offsetLeft); br=Math.max(br,el.offsetLeft+el.offsetWidth); });
+  const X={left:bl-28,r1:br+26,r2:br+58};
+  EDGES.forEach(e=>{
+    const key=e.f+">"+e.t; let pts;
+    if(ROUTES[key]) pts=ROUTES[key](B,L,X);
+    else { const a=B[e.f], b=B[e.t]; pts = b.x>=a.r-2 ? H(a,b) : (b.y>=a.b-2 ? V(a,b) : HL(a,b)); }
+    const r=rpath(pts); edgeEl[e.i].setAttribute("d",r.d);
+    const l=labelEl[e.i];
+    if(l){ let si=e.lseg;
+      if(si==null||si>=r.pts.length-1){ let best=-1; si=0; for(let i=0;i<r.pts.length-1;i++){ const len=Math.hypot(r.pts[i+1][0]-r.pts[i][0],r.pts[i+1][1]-r.pts[i][1]); if(len>best){best=len;si=i;} } }
+      const a=r.pts[si], c=r.pts[si+1]; l.style.left=((a[0]+c[0])/2)+"px"; l.style.top=((a[1]+c[1])/2)+"px"; }
+  });
+  GEO={B,W,H:Hh};
+  // print scale: landscape letter minus margins and heading
+  const ps=Math.min(979/W,(7.7*96-78)/Hh);
+  document.documentElement.style.setProperty("--ps",ps.toFixed(4));
+  document.documentElement.style.setProperty("--ph",Math.ceil(Hh*ps+4)+"px");
+  return true;
+}
+let drawQueued=false;
+function queueDraw(refit){ if(refit) refitPending=true; if(drawQueued) return; drawQueued=true; requestAnimationFrame(()=>{ drawQueued=false; draw(); if(refitPending&&fitted){ refitPending=false; fitAll(false); } }); }
+let refitPending=false;
+
+/* ---------- view transform ---------- */
+const view={s:1,tx:0,ty:0}; let fitted=true, animT=0;
+function apply(anim){
+  if(anim&&!reduceMQ.matches){ world.classList.add("anim"); clearTimeout(animT); animT=setTimeout(()=>world.classList.remove("anim"),480); }
+  else world.classList.remove("anim");
+  world.style.transform=`translate(${view.tx.toFixed(1)}px,${view.ty.toFixed(1)}px) scale(${view.s.toFixed(4)})`;
+  $("#zoomPct").textContent=Math.round(view.s*100)+"%";
+}
+function legendInset(){ const lg=$("#legend"); return lg.dataset.collapsed!=="true" ? lg.offsetWidth+22 : 0; }
+function panelInset(){ return panel.classList.contains("open")&&window.innerWidth>1000 ? panel.offsetWidth : 0; }
+function fitBox(x,y,w,h,anim,pad){
+  pad=pad==null?28:pad; const li=legendInset(); const vw=viewport.clientWidth-panelInset()-li, vh=viewport.clientHeight;
+  const s=clamp(Math.min((vw-pad*2)/w,(vh-pad*2)/h),MIN_S,MAX_S);
+  view.s=s; view.tx=li+(vw-w*s)/2-x*s; view.ty=(vh-h*s)/2-y*s; apply(anim);
+}
+function fitAll(anim){ if(!GEO) draw(); if(!GEO) return; fitted=true; fitBox(0,0,world.offsetWidth,world.offsetHeight,anim,18); }
+function zoomAt(px,py,f,anim){ const ns=clamp(view.s*f,MIN_S,MAX_S); const wx=(px-view.tx)/view.s, wy=(py-view.ty)/view.s; view.s=ns; view.tx=px-wx*ns; view.ty=py-wy*ns; fitted=false; apply(anim); }
+function zoomCenter(f){ zoomAt((viewport.clientWidth-panelInset())/2,viewport.clientHeight/2,f,true); announce("Zoom "+Math.round(view.s*100)+" percent"); }
+function ensureVisible(id,anim){
+  if(!isCanvas()||!GEO) return; const b=GEO.B[id]; if(!b) return;
+  const vw=viewport.clientWidth-panelInset(), vh=viewport.clientHeight, m=30, li=legendInset();
+  const x0=b.x*view.s+view.tx, y0=b.y*view.s+view.ty, x1=b.r*view.s+view.tx, y1=b.b*view.s+view.ty;
+  if(x0>=li+m&&y0>=m&&x1<=vw-m&&y1<=vh-m) return;
+  view.tx=li+(vw-li)/2-b.cx*view.s; view.ty=vh/2-b.cy*view.s; fitted=false; apply(anim!==false);
+}
+function isCanvas(){ return !mobileMQ.matches && !document.body.classList.contains("list-mode"); }
+
+/* ---------- pointer: pan, pinch, wheel ---------- */
+const ptrs=new Map(); let pan=null, pinch=null, suppressNext=false;
+viewport.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="mouse"&&e.button!==0) return;
+  if(ptrs.size===0) suppressNext=false;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1){ pan={x0:e.clientX,y0:e.clientY,tx:view.tx,ty:view.ty,moved:false}; pinch=null; }
+  else if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinch={d0:Math.hypot(a.x-b.x,a.y-b.y)||1,s0:view.s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,tx:view.tx,ty:view.ty}; pan=null;
+    ptrs.forEach((_,id)=>{ try{viewport.setPointerCapture(id);}catch(_){} }); }
+});
+viewport.addEventListener("pointermove",e=>{
+  if(!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&ptrs.size>=2){ const [a,b]=[...ptrs.values()]; const r=viewport.getBoundingClientRect();
+    const ns=clamp(pinch.s0*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d0,MIN_S,MAX_S);
+    const wx=(pinch.mx-r.left-pinch.tx)/pinch.s0, wy=(pinch.my-r.top-pinch.ty)/pinch.s0;
+    view.s=ns; view.tx=(a.x+b.x)/2-r.left-wx*ns; view.ty=(a.y+b.y)/2-r.top-wy*ns; fitted=false; apply(false); suppressNext=true; setTimeout(()=>suppressNext=false,600); return; }
+  if(pan){ const dx=e.clientX-pan.x0, dy=e.clientY-pan.y0;
+    if(!pan.moved&&Math.hypot(dx,dy)>6){ pan.moved=true; viewport.classList.add("panning"); try{viewport.setPointerCapture(e.pointerId);}catch(_){} }
+    if(pan.moved){ view.tx=pan.tx+dx; view.ty=pan.ty+dy; fitted=false; apply(false); } }
+});
+function ptrEnd(e){ if(!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
+  if(pan&&pan.moved){ suppressNext=true; setTimeout(()=>suppressNext=false,600); }
+  if(ptrs.size<2) pinch=null; if(ptrs.size===0){ pan=null; viewport.classList.remove("panning"); } else pan=null; }
+["pointerup","pointercancel","lostpointercapture"].forEach(t=>viewport.addEventListener(t,ptrEnd));
+viewport.addEventListener("click",e=>{ if(suppressNext&&e.detail!==0){ suppressNext=false; e.stopPropagation(); e.preventDefault(); } },true);
+viewport.addEventListener("wheel",e=>{ e.preventDefault(); const k=e.deltaMode===1?16:e.deltaMode===2?400:1; const r=viewport.getBoundingClientRect();
+  zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*k*.0016),false); },{passive:false});
+viewport.addEventListener("scroll",()=>{ viewport.scrollLeft=0; viewport.scrollTop=0; });
+
+/* ---------- keyboard ---------- */
+const PRI_OUT={flow:0,yes:1,branch:2,merge:2,feedback:3,no:4}, PRI_IN={flow:0,yes:0,merge:1,branch:1,no:3,feedback:4};
+function primaryNext(id){ const o=OUT[id].slice().sort((a,b)=>PRI_OUT[a.k]-PRI_OUT[b.k]); return o[0]&&o[0].t; }
+function primaryPrev(id){ const o=INC[id].slice().sort((a,b)=>PRI_IN[a.k]-PRI_IN[b.k]); return o[0]&&o[0].f; }
+function neighbors(id){ const s=[]; OUT[id].forEach(e=>{ if(!s.includes(e.t)) s.push(e.t); }); INC[id].forEach(e=>{ if(!s.includes(e.f)) s.push(e.f); }); return s; }
+const cycleIdx={};
+function vertical(id,dir){
+  const nb=neighbors(id); if(!nb.length) return null;
+  if(GEO){ const a=GEO.B[id]; let best=null,bd=Infinity;
+    nb.forEach(n=>{ const b=GEO.B[n]; const dy=(b.cy-a.cy)*dir; if(dy>20){ const d=dy+Math.abs(b.cx-a.cx)*.6; if(d<bd){bd=d;best=n;} } });
+    if(best) return best; }
+  cycleIdx[id]=((cycleIdx[id]||0)+(dir>0?1:nb.length-1))%nb.length; return nb[cycleIdx[id]];
+}
+function focusNode(id){
+  const el=isCanvas()?nodeEl[id]:listBtn[id]; if(!el) return;
+  el.focus({preventScroll:!isCanvas()?false:true});
+  if(isCanvas()) ensureVisible(id,true);
+  announce(fullName(byId[id]));
+}
+function nodeKeys(e,id){
+  let to=null;
+  if(e.key==="ArrowRight") to=primaryNext(id);
+  else if(e.key==="ArrowLeft") to=primaryPrev(id);
+  else if(e.key==="ArrowDown"||e.key==="ArrowUp") to=vertical(id,e.key==="ArrowDown"?1:-1);
+  else return;
+  e.preventDefault();
+  if(to) focusNode(to);
+  else announce(e.key==="ArrowRight"?"No further step: this is a defined stopping point.":"This is the start of the workflow.");
+}
+world.addEventListener("keydown",e=>{ const el=e.target.closest&&e.target.closest(".node"); if(el) nodeKeys(e,el.dataset.id); });
+world.addEventListener("focusin",e=>{ const el=e.target.closest&&e.target.closest(".node"); if(el){ viewport.scrollLeft=0; viewport.scrollTop=0; ensureVisible(el.dataset.id,true); } });
+document.addEventListener("keydown",e=>{
+  const t=e.target, tag=(t&&t.tagName)||"";
+  if(e.key==="Escape"){ if(panel.classList.contains("open")){ e.preventDefault(); closePanel(); } return; }
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(!isCanvas()) return;
+  if(e.key==="+"||e.key==="="){ e.preventDefault(); zoomCenter(1.25); }
+  else if(e.key==="-"||e.key==="_"){ e.preventDefault(); zoomCenter(.8); }
+  else if(e.key==="0"){ e.preventDefault(); fitAll(true); announce("View reset to fit the whole workflow"); }
+});
+
+/* ---------- filters ---------- */
+let activePhase=null;
+function buildFilters(){
+  const wrap=$("#filters");
+  const mk=(id,html,label)=>{ const b=document.createElement("button"); b.type="button"; b.className="btn chip-f"; b.dataset.phase=id||""; b.innerHTML=html; b.setAttribute("aria-pressed",id?"false":"true"); if(label) b.setAttribute("aria-label",label); b.addEventListener("click",()=>setFilter(id)); wrap.appendChild(b); };
+  mk(null,"All phases");
+  PHASES.forEach(p=>mk(p.id,`<span class="n">${p.n}</span>${p.name}`,`Focus ${p.name} phase`));
+}
+function setFilter(pid){
+  activePhase=pid||null;
+  document.querySelectorAll(".chip-f").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.phase||null)===activePhase)));
+  NODES.forEach(n=>{ const dim=!!activePhase&&n.phase!==activePhase; nodeEl[n.id].classList.toggle("dim",dim); if(listItem[n.id]) listItem[n.id].classList.toggle("dim-i",dim); });
+  EDGES.forEach(e=>{ const ctx=!activePhase||byId[e.f].phase===activePhase||byId[e.t].phase===activePhase; edgeEl[e.i].classList.toggle("dim",!ctx); if(labelEl[e.i]) labelEl[e.i].classList.toggle("dim",!ctx); });
+  PHASES.forEach(p=>{ bandEl[p.id].style.opacity=activePhase&&p.id!==activePhase?".45":""; });
+  document.querySelectorAll(".lv-phase").forEach(s=>s.classList.toggle("dim",!!activePhase&&s.dataset.phase!==activePhase));
+  if(isCanvas()){
+    if(activePhase){ const el=bandEl[activePhase]; fitted=false; fitBox(el.offsetLeft-30,el.offsetTop-30,el.offsetWidth+60,el.offsetHeight+60,true,24); }
+    else fitAll(true);
+  } else if(activePhase){ const s=document.querySelector(`.lv-phase[data-phase="${activePhase}"]`); if(s) s.scrollIntoView({behavior:reduceMQ.matches?"auto":"smooth",block:"start"}); }
+  announce(activePhase?`Showing ${phaseById[activePhase].name} phase; other phases dimmed, connections kept.`:"Showing all phases.");
+}
+
+/* ---------- selection & panel ---------- */
+let panelFor=null;
+function select(id){
+  document.querySelectorAll(".node.selected,.gate-l.selected").forEach(n=>n.classList.remove("selected"));
+  edgeEl.forEach(p=>p.classList.remove("hl"));
+  if(!id) return;
+  nodeEl[id].classList.add("selected"); if(listBtn[id]) listBtn[id].classList.add("selected");
+  EDGES.forEach(e=>{ if(e.f===id||e.t===id) edgeEl[e.i].classList.add("hl"); });
+}
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+function pathBtn(e,dir,why){
+  const other=byId[dir==="out"?e.t:e.f];
+  const k=dir==="out"?(e.k==="merge"?"branch":e.k):(e.k==="merge"?"branch":e.k);
+  const head=dir==="out"?`${word(e)} → ${shortName(other)}`:`From ${shortName(other)}`;
+  return `<button type="button" class="path ${k}" data-go="${other.id}"><span class="pk">${head}</span><span class="pt">${dir==="out"?rest(e):(other.type==="stage"||other.type==="gate"?other.title:rest(e))}</span>${why?`<span class="pd">${why}</span>`:""}</button>`;
+}
+function compareHTML(){
+  const opts=["bT","bH","bC"].map(id=>byId[id]);
+  const dims=[["delivery","Delivery"],["setup","Customer setup"],["data","Data storage"],["support","Ongoing support"],["maintenance","Maintenance"]];
+  return `<div class="cmp">${dims.map(([k,lab])=>`<div class="cmp-row"><h4>${lab}</h4><dl>${opts.map(o=>`<dt>${o.title.split(" ")[0]==="Downloadable"?"Template":o.title.split(" ")[0]==="Hosted"?"Hosted":"Custom"}</dt><dd>${o.m[k]}</dd>`).join("")}</dl></div>`).join("")}</div>`;
+}
+function checklistHTML(n){
+  const p=progress(n);
+  return `<div class="light sec"><div class="cl-top"><h3 style="margin:0">Completion checklist</h3><span id="clCount">${p[0]} of ${p[1]} complete</span></div>`+
+   `<ul class="cl">${n.checklist.map((c,i)=>`<li><label><input type="checkbox" data-ck="${n.id}:${i}" ${checks[n.id+":"+i]?"checked":""}><span>${c}</span></label></li>`).join("")}</ul>`+
+   `<button type="button" class="linkbtn" data-reset="${n.id}">Clear this checklist</button> <span style="font-size:14px;color:#5d6265">Saved in this browser only.</span></div>`;
+}
+function ownerHTML(o){ return `<div class="sec"><h3>Suggested owner</h3><div class="owner"><strong>${o}</strong><small>${OWNER_NOTE}</small></div></div>`; }
+function panelHTML(n){
+  let h="";
+  if(n.type==="stage"){
+    h+=`<div class="sec"><h3>Purpose</h3><p>${n.purpose}</p></div>`;
+    h+=`<div class="sec"><h3>Key activities</h3>${ul(n.activities)}</div>`;
+    if(n.compare) h+=`<div class="sec"><h3>How the three models differ</h3>${compareHTML()}<p class="note" style="margin-top:10px">All three branches reconnect at Stage 3. From there the core process is shared; model-specific differences are noted inside each later stage.</p></div>`;
+    h+=`<div class="sec"><h3>Required inputs</h3>${ul(n.inputs)}</div>`;
+    h+=`<div class="sec"><h3>Deliverables</h3>${ul(n.deliverables)}</div>`;
+    h+=ownerHTML(n.owner);
+    h+=checklistHTML(n);
+    h+=`<div class="sec"><h3>Next step</h3><p>${n.next}</p><div class="paths">${OUT[n.id].map(e=>pathBtn(e,"out")).join("")}</div></div>`;
+  } else if(n.type==="gate"){
+    h+=`<div class="sec"><h3>What this gate checks</h3><p>${n.checks}</p></div>`;
+    h+=`<div class="sec"><h3>${n.pf?"Pass":"Yes"} when</h3>${ul(n.criteria)}</div>`;
+    h+=`<div class="sec"><h3>Decision paths</h3><div class="paths">${OUT[n.id].map(e=>pathBtn(e,"out",e.k==="yes"?n.yesWhy:(OUT[n.id].filter(x=>x.k==="no").length>1?"":n.noWhy))).join("")}</div>${OUT[n.id].filter(x=>x.k==="no").length>1?`<p class="note" style="margin-top:10px">${n.noWhy}</p>`:""}</div>`;
+    h+=`<div class="sec"><h3>Evidence to bring</h3>${ul(n.evidence)}</div>`;
+    h+=ownerHTML(n.owner);
+  } else if(n.type==="branch"){
+    const dims=[["delivery","Delivery"],["setup","Customer setup"],["data","Data storage"],["support","Ongoing support"],["maintenance","Maintenance"]];
+    h+=`<div class="sec"><h3>Model profile</h3><div class="cmp">${dims.map(([k,l])=>`<div class="cmp-row"><h4>${l}</h4><p style="margin:0">${n.m[k]}</p></div>`).join("")}</div></div>`;
+    h+=`<div class="sec"><h3>What changes later</h3>${ul(n.downstream)}</div>`;
+    h+=`<div class="sec"><h3>Where it reconnects</h3><p>Every model rejoins the shared process at Stage 3 — define the first release — and follows the same stages and gates from there.</p><div class="paths">${OUT[n.id].map(e=>pathBtn(e,"out")).join("")}</div></div>`;
+    h+=`<div class="sec"><h3>Compare options</h3><div class="paths">${["bT","bH","bC"].filter(x=>x!==n.id).map(x=>`<button type="button" class="path branch" data-go="${x}"><span class="pk">${byId[x].kicker}</span><span class="pt">${byId[x].title}</span></button>`).join("")}</div></div>`;
+  } else {
+    h+=`<div class="sec">${n.body.map(p=>`<p>${p}</p>`).join("")}</div>`;
+    h+=`<div class="sec"><h3>Steps</h3>${ul(n.steps)}</div>`;
+    h+=ownerHTML(n.owner);
+    const o=OUT[n.id];
+    h+=`<div class="sec"><h3>${o.length?"Next step":"Stopping point"}</h3>${o.length?`<div class="paths">${o.map(e=>pathBtn(e,"out")).join("")}</div>`:`<p class="note">This is an explicit end point of the lifecycle. Nothing further is required; any new idea begins again at “A product idea”.</p><div class="paths"><button type="button" class="path flow" data-go="start"><span class="pk">New idea → Start</span><span class="pt">A product idea</span></button></div>`}${n.id==="park"?`<p class="note" style="margin-top:10px">Or stop here: archive the research, record why demand was not found and the signal that would justify revisiting. This is a valid, explained stopping point.</p>`:""}</div>`;
+  }
+  const inc=INC[n.id];
+  if(inc.length) h+=`<div class="sec"><h3>Comes from</h3><div class="paths">${inc.map(e=>pathBtn(e,"in")).join("")}</div></div>`;
+  return h;
+}
+function kickerFor(n){
+  const ph=phaseById[n.phase];
+  if(n.type==="stage") return `Phase ${ph.n} · ${ph.name} — Stage ${pad2(n.num)} of 12`;
+  if(n.type==="gate") return `Phase ${ph.n} · ${ph.name} — Decision gate ${n.gnum} · after ${n.after}`;
+  if(n.type==="branch") return `Stage 02 option · ${n.kicker}`;
+  return `Phase ${ph.n} · ${ph.name} — ${n.kicker}`;
+}
+function openPanel(id){
+  const n=byId[id]; panelFor=id;
+  $("#pKicker").textContent=kickerFor(n);
+  $("#pTitle").textContent=n.title;
+  $("#pLead").textContent=n.type==="gate"?n.checks.split(" — ")[0]:n.short;
+  if(n.type==="gate") $("#pLead").textContent=`${n.pf?"Pass / Fail":"Yes / No"} decision.`;
+  $("#pBody").innerHTML=panelHTML(n); $("#pBody").scrollTop=0;
+  panel.classList.add("open"); select(id);
+  $("#pTitle").focus({preventScroll:true});
+  if(isCanvas()) setTimeout(()=>ensureVisible(id,true),20);
+  announce("Details: "+fullName(n));
+}
+function closePanel(){
+  panel.classList.remove("open"); const id=panelFor; panelFor=null; select(null);
+  const back=id&&(isCanvas()?nodeEl[id]:listBtn[id]); if(back) back.focus({preventScroll:true});
+}
+$("#pClose").addEventListener("click",closePanel);
+$("#pBody").addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]"); if(go){ const id=go.dataset.go; if(isCanvas()) ensureVisible(id,true); else goList(id,false); openPanel(id); return; }
+  const rs=e.target.closest("[data-reset]"); if(rs){ const n=byId[rs.dataset.reset]; n.checklist.forEach((_,i)=>delete checks[n.id+":"+i]); saveChecks(); updateProgress(n.id); $("#pBody").querySelectorAll("input[data-ck]").forEach(c=>c.checked=false); announce("Checklist cleared"); }
+});
+$("#pBody").addEventListener("change",e=>{
+  const c=e.target.closest("input[data-ck]"); if(!c) return; const key=c.dataset.ck;
+  if(c.checked) checks[key]=1; else delete checks[key]; saveChecks(); updateProgress(key.split(":")[0]);
+});
+function updateProgress(id){
+  const n=byId[id]; const p=progress(n); if(!p) return;
+  [nodeEl[id],listBtn[id]].forEach(el=>{ if(!el) return; const i=el.querySelector(".bar i"), t=el.querySelector(".pt"); if(i) i.style.width=(p[0]/p[1]*100)+"%"; if(t) t.textContent=p[0]+"/"+p[1]; el.setAttribute("aria-label",ariaFor(n)); });
+  const cc=$("#clCount"); if(cc&&panelFor===id) cc.textContent=`${p[0]} of ${p[1]} complete`;
+  buildPrint();
+}
+
+/* ---------- vertical list view ---------- */
+const listBtn={}, listItem={};
+function chipHTML(e){ const k=e.k==="merge"?"branch":e.k; return `<button type="button" class="chip ${k}" data-go="${e.t}"><b>${word(e)}</b>${rest(e)} → ${shortName(byId[e.t])}</button>`; }
+function stopNote(n){ if(n.id==="park") return `<p class="chip" style="cursor:default"><b>Stop</b>Or park the idea: archive the research and record a revisit trigger.</p>`; if(n.id==="end") return `<p class="chip" style="cursor:default"><b>End</b>Defined end of the lifecycle — no further steps required.</p>`; return ""; }
+function listButton(n){
+  const b=document.createElement("button"); b.type="button";
+  if(n.type==="gate"){ b.className="gate-l"; b.innerHTML=`<span class="dia" aria-hidden="true"></span><span><span class="k">Gate ${n.gnum} · ${n.pf?"Pass / Fail":"Yes / No"}</span><span class="q">${n.title}</span></span>`; }
+  else { b.className="node "+nodeClass(n); b.innerHTML=cardInner(n); }
+  b.dataset.id=n.id; b.setAttribute("aria-label",ariaFor(n)); b.addEventListener("click",()=>openPanel(n.id));
+  b.addEventListener("keydown",e=>nodeKeys(e,n.id));
+  listBtn[n.id]=b; return b;
+}
+function buildList(){
+  let h=document.createElement("div"); h.className="lv-inner";
+  h.innerHTML=`<p class="lv-intro">Vertical workflow. Tap any step for full guidance. Decision gates show where each answer leads.</p>`;
+  PHASES.forEach(p=>{
+    const sec=document.createElement("section"); sec.className="lv-phase"; sec.dataset.phase=p.id; sec.setAttribute("aria-label",`Phase ${p.n}: ${p.name}`);
+    sec.innerHTML=`<h2><span class="n">${p.n}</span><span>${p.name}</span></h2>`;
+    const d=document.createElement("p"); d.className="lv-intro"; d.style.margin="-8px 4px 12px"; d.textContent=p.desc; sec.appendChild(d);
+    const ol=document.createElement("ol"); ol.className="lv-list";
+    NODES.filter(n=>n.phase===p.id).forEach(n=>{
+      if(n.id==="bH"||n.id==="bC") return;
+      const li=document.createElement("li"); li.className="lv-item"; li.id="lv-"+n.id;
+      if(n.id==="bT"){
+        const g=document.createElement("div"); g.className="lv-branches";
+        g.innerHTML=`<p>Choose one product model. All three reconnect at Stage 03.</p>`;
+        ["bT","bH","bC"].forEach(id=>{ const bn=byId[id]; const w=document.createElement("div"); w.appendChild(listButton(bn)); listItem[id]=w; w.insertAdjacentHTML("beforeend",`<div class="routes">${OUT[id].map(chipHTML).join("")}</div>`); g.appendChild(w); });
+        li.appendChild(g); ol.appendChild(li); return;
+      }
+      li.appendChild(listButton(n)); listItem[n.id]=li;
+      li.insertAdjacentHTML("beforeend",`<div class="routes">${OUT[n.id].map(chipHTML).join("")}${stopNote(n)}</div>`);
+      ol.appendChild(li);
+    });
+    sec.appendChild(ol); h.appendChild(sec);
+  });
+  listView.appendChild(h);
+  listView.addEventListener("click",e=>{ const c=e.target.closest("button.chip[data-go]"); if(c) goList(c.dataset.go,true); });
+}
+function goList(id,focus){
+  const b=listBtn[id]; if(!b) return;
+  b.scrollIntoView({behavior:reduceMQ.matches?"auto":"smooth",block:"center"});
+  if(focus) b.focus({preventScroll:true});
+  b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash");
+  announce(fullName(byId[id]));
+}
+
+/* ---------- print document ---------- */
+function buildPrint(){
+  const routes=n=>OUT[n.id].map(e=>`<li><b>${word(e)}</b> — ${rest(e)} → ${fullName(byId[e.t])}</li>`).join("");
+  let h=`<div class="pd-title"><h1><span class="bn">48PEGASUS</span> | From Idea to Revenue</h1><p>The Dashboard &amp; Web App Product Lifecycle — full workflow and essential guidance. Owner roles are suggested responsibilities. This is planning guidance only: it contains no prices, deadlines or promised results.</p></div>`;
+  h+=`<div class="pd-legend"><b>How to read:</b> 12 stages in 6 phases · 7 decision gates (Yes/No or Pass/Fail) · failed gates return to the stage that fixes the problem · feedback flows into the product roadmap and back to Stage 3 · every path ends in a next action or an explained stopping point.</div>`;
+  PHASES.forEach(p=>{
+    h+=`<section class="pd-phase"><h2><span class="n">${p.n}</span> ${p.name} — <span style="font-weight:400;text-transform:none">${p.desc}</span></h2>`;
+    NODES.filter(n=>n.phase===p.id).forEach(n=>{
+      if(n.type==="stage"){
+        h+=`<div class="pd-node"><div class="pk">Stage ${pad2(n.num)} of 12 · ${p.name}</div><h3>${n.title}</h3><p><b>Purpose:</b> ${n.purpose}</p>`+
+          `<div class="pd-grid"><div><h4>Key activities</h4>${ul(n.activities)}</div><div><h4>Required inputs</h4>${ul(n.inputs)}<h4>Deliverables</h4>${ul(n.deliverables)}</div></div>`+
+          `<div class="pd-grid"><div><h4>Completion checklist</h4><ul class="cb">${n.checklist.map((c,i)=>`<li class="${checks[n.id+":"+i]?"done":""}">${c}</li>`).join("")}</ul></div><div><h4>Suggested owner</h4><p>${n.owner}</p><h4>Next step</h4><p>${n.next}</p><ul>${routes(n)}</ul></div></div></div>`;
+      } else if(n.type==="gate"){
+        h+=`<div class="pd-node gate-p"><div class="pk">Decision gate ${n.gnum} · after ${n.after} · ${n.pf?"Pass / Fail":"Yes / No"}</div><h3>${n.title}</h3><p>${n.checks}</p>`+
+          `<div class="pd-grid"><div><h4>${n.pf?"Pass":"Yes"} when</h4>${ul(n.criteria)}</div><div><h4>Paths</h4><ul>${routes(n)}</ul><p><b>${n.pf?"Pass":"Yes"}:</b> ${n.yesWhy}</p><p><b>${n.pf?"Fail":"No"}:</b> ${n.noWhy}</p><h4>Suggested owner</h4><p>${n.owner}</p></div></div></div>`;
+      } else if(n.type==="branch"){
+        if(n.id!=="bT") return;
+        const o=["bT","bH","bC"].map(x=>byId[x]);
+        const dims=[["delivery","Delivery"],["setup","Customer setup"],["data","Data storage"],["support","Ongoing support"],["maintenance","Maintenance"]];
+        h+=`<div class="pd-node branch-p"><div class="pk">Stage 02 branches · product models</div><h3>Template · Hosted subscription · Custom build</h3>`+
+          `<table class="pd-table"><thead><tr><th></th>${o.map(x=>`<th>${x.kicker}: ${x.title}</th>`).join("")}</tr></thead><tbody>${dims.map(([k,l])=>`<tr><th>${l}</th>${o.map(x=>`<td>${x.m[k]}</td>`).join("")}</tr>`).join("")}<tr><th>Later differences</th>${o.map(x=>`<td>${x.downstream.join(" ")}</td>`).join("")}</tr></tbody></table>`+
+          `<p style="margin-top:4px"><b>Reconnect:</b> all three models rejoin the shared process at Stage 03 — Define the first release.</p></div>`;
+      } else {
+        h+=`<div class="pd-node"><div class="pk">${n.kicker}</div><h3>${n.title}</h3>${n.body.map(x=>`<p>${x}</p>`).join("")}<div class="pd-grid"><div><h4>Steps</h4>${ul(n.steps)}</div><div><h4>Suggested owner</h4><p>${n.owner}</p><h4>${OUT[n.id].length?"Next step":"Stopping point"}</h4>${OUT[n.id].length?`<ul>${routes(n)}</ul>`:`<p>Explicit end of the lifecycle — no further steps required.</p>`}${n.id==="park"?`<p>Or stop: archive the research with a revisit trigger.</p>`:""}</div></div></div>`;
+      }
+    });
+    h+=`</section>`;
+  });
+  printDoc.innerHTML=h;
+}
+
+/* ---------- top controls ---------- */
+function setMode(list){
+  document.body.classList.toggle("list-mode",list);
+  $("#btnCanvas").setAttribute("aria-pressed",String(!list)); $("#btnList").setAttribute("aria-pressed",String(list));
+  if(!list){ requestAnimationFrame(()=>{ draw(); if(fitted) fitAll(false); else ensureVisible(panelFor||"s1",false); }); }
+  announce(list?"List view":"Flowchart view");
+}
+$("#btnCanvas").addEventListener("click",()=>setMode(false));
+$("#btnList").addEventListener("click",()=>setMode(true));
+$("#btnDetail").addEventListener("click",e=>{ const on=!world.classList.contains("detailed"); world.classList.toggle("detailed",on); e.currentTarget.setAttribute("aria-pressed",String(on)); draw(); if(fitted) fitAll(true); announce(on?"Detailed cards shown":"Summary cards shown"); });
+$("#btnPrint").addEventListener("click",()=>window.print());
+$("#zIn").addEventListener("click",()=>zoomCenter(1.25));
+$("#zOut").addEventListener("click",()=>zoomCenter(.8));
+$("#zoomPct").addEventListener("click",()=>{ zoomCenter(1/view.s); });
+$("#zFit").addEventListener("click",()=>{ fitAll(true); announce("View reset to fit the whole workflow"); });
+$("#legendToggle").addEventListener("click",e=>{ const lg=$("#legend"); const col=lg.dataset.collapsed!=="true"; lg.dataset.collapsed=String(col); e.currentTarget.setAttribute("aria-expanded",String(!col)); e.currentTarget.textContent=col?"Show":"Hide"; if(fitted&&isCanvas()) fitAll(true); });
+
+function forceMeasure(){ document.body.classList.add("force-canvas"); draw(); document.body.classList.remove("force-canvas"); }
+window.addEventListener("beforeprint",()=>{ buildPrint(); forceMeasure(); });
+window.addEventListener("resize",()=>queueDraw(true));
+mobileMQ.addEventListener("change",()=>{ if(!mobileMQ.matches) requestAnimationFrame(()=>{ draw(); fitAll(false); }); });
+if(window.ResizeObserver){ const ro=new ResizeObserver(()=>queueDraw(false)); ro.observe(world); }
+
+/* ---------- init ---------- */
+buildCanvas(); buildFilters(); buildList(); buildPrint();
+if(window.innerWidth<1200||window.innerHeight<720){ const lg=$("#legend"); lg.dataset.collapsed="true"; const t=$("#legendToggle"); t.textContent="Show"; t.setAttribute("aria-expanded","false"); }
+forceMeasure();
+if(isCanvas()) fitAll(false);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ draw(); if(fitted&&isCanvas()) fitAll(false); });
+window.__fc={draw,fitAll,view,setFilter,openPanel,closePanel,GEO:()=>GEO,EDGES,NODES};
+})();
+</script>
+</body>
+</html>
